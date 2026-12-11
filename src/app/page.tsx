@@ -43,7 +43,7 @@ export default function Home() {
         </div>
 
         <div className="max-w-4xl">
-          <h1 className="disp">I’m Talha. Lately I have built access, approval and HR software, from the database to the screen.</h1>
+          <h1 className="disp">I’m Talha, a senior full stack engineer. I took one live app’s feed from three seconds to 700 milliseconds and built the access portal at Intimec.</h1>
           <ul aria-label="Biggest results" className="mt-8 grid border-y-2 border-ink sm:grid-cols-3 sm:divide-x sm:divide-rule2">
             {HEADLINE.map((p) => (
               <li key={p.value} className="border-b border-rule2 last:border-b-0 sm:border-b-0">
