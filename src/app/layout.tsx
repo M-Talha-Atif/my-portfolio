@@ -1,15 +1,22 @@
 import './globals.css'
 import type { Metadata } from 'next'
+import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import AnalyticsProvider from '@/components/AnalyticsProvider'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { buildSearchIndex } from '@/lib/search'
 import ClientLayoutWrapper from '@/components/ClientLayoutWrapper'
-import { SITE_URL, SITE_NAME, SOCIAL_LINKS, DEFAULT_OG_IMAGE } from '@/lib/seo'
+import JsonLd from '@/components/site/JsonLd'
+import { SITE_URL, SITE_NAME, PERSON_ID, DEFAULT_OG_IMAGE } from '@/lib/seo'
+import { ELSEWHERE, PHOTO_PATH } from '@/lib/site'
 
-const TITLE = 'M. Talha Atif Full Stack Engineer | Backend Engineer | Distributed Systems | IGA'
-const DESCRIPTION = `I own product outcomes end to end, translating customer and business problems into reliable systems that deliver measurable value.
-  I design for failure, continuously challenging assumptions through resilience testing, observability, and chaos engineering.
-  3+ years building distributed systems that scale and handle failure.`
+const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' })
+const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' })
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' })
+
+const TITLE = 'Talha Atif, Senior Full Stack Software Engineer'
+const DESCRIPTION =
+  'Senior full stack software engineer. I turn business needs into reliable products across web, mobile, backend, AI agents and infrastructure.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -17,8 +24,11 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     'Talha Atif',
+    'Senior Full Stack Software Engineer',
     'Full Stack Engineer',
     'Backend Engineer',
+    'AI Integrations',
+    'AI Agents',
     'Software Engineer Portfolio',
     'Distributed Systems',
     'Identity Governance and Administration',
@@ -32,9 +42,6 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: 'technology',
-  alternates: {
-    canonical: SITE_URL,
-  },
   robots: {
     index: true,
     follow: true,
@@ -63,8 +70,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/faviIcons/favicon.ico', sizes: 'any' },
-      { url: '/faviIcons/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
-      { url: '/faviIcons/favicon.svg', type: 'image/svg+xml' },
+      { url: '/faviIcons/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/faviIcons/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
     ],
     apple: '/faviIcons/apple-touch-icon.png',
   },
@@ -72,21 +79,35 @@ export const metadata: Metadata = {
   manifest: '/faviIcons/site.webmanifest',
 }
 
-const personJsonLd = {
+const siteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE_NAME,
-  url: SITE_URL,
-  jobTitle: 'Full Stack Engineer',
-  sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
-  knowsAbout: [
-    'Full Stack Development',
-    'Backend Engineering',
-    'Distributed Systems',
-    'Identity Governance and Administration',
-    'Java',
-    'Spring Boot',
-    'Next.js',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: 'Muhammad Talha Atif',
+      alternateName: ['Talha Atif', 'M. Talha Atif'],
+      url: SITE_URL,
+      image: `${SITE_URL}${PHOTO_PATH}`,
+      jobTitle: 'Senior Full Stack Software Engineer',
+      description: DESCRIPTION,
+      address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Management and Technology' },
+      sameAs: ELSEWHERE.map((e) => e.href),
+      knowsAbout: [
+        'Full stack development',
+        'AI integrations and agents',
+        'Cloud infrastructure',
+        'Backend engineering',
+        'Distributed systems',
+        'Identity governance and administration',
+        'Java',
+        'Spring Boot',
+        'Next.js',
+        'React Native',
+      ],
+    },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, about: { '@id': PERSON_ID } },
   ],
 }
 
@@ -96,20 +117,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){}`,
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
         <AnalyticsProvider>
           <ThemeProvider>
-            <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
+            <ClientLayoutWrapper searchItems={buildSearchIndex()}>{children}</ClientLayoutWrapper>
           </ThemeProvider>
         </AnalyticsProvider>
         <Analytics />

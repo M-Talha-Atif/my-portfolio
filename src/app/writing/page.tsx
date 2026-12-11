@@ -1,73 +1,89 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ExternalLink } from 'lucide-react'
-import { articlesForBrowser, externalPosts } from '@/lib/articles'
-import WritingBrowser from '@/components/articles/WritingBrowser'
 import Footer from '@/components/Footer'
-import { SITE_URL, SITE_NAME } from '@/lib/seo'
+import WritingBrowser from '@/components/articles/WritingBrowser'
+import { PageHead } from '@/components/site/ui'
+import { articlesForBrowser, articlesMetadata, externalPosts } from '@/lib/articles'
+import { formatDate } from '@/lib/articles/format'
+import { topicFor, topicName, topics } from '@/lib/writing'
+import { pageMeta } from '@/lib/seo'
 
-const TITLE = 'Writing | M. Talha Atif'
-const DESCRIPTION =
-  'Articles on backend engineering, authentication, performance and system internals, explained in plain English using problems I hit in production.'
+const DESCRIPTION = 'Articles on backend and systems engineering in plain English, using problems I hit in real work.'
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: `${SITE_URL}/writing`,
-    types: { 'application/rss+xml': `${SITE_URL}/writing/feed.xml` },
-  },
-  openGraph: {
-    type: 'website',
-    url: `${SITE_URL}/writing`,
-    siteName: SITE_NAME,
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-}
+export const metadata: Metadata = pageMeta({ title: 'Writing by Talha Atif', description: DESCRIPTION, path: '/writing' })
 
-export default function WritingIndex() {
+export default function WritingPage() {
+  const latest = articlesMetadata[0]
+  const cover = latest.cover ?? `/writing/${latest.slug}/og`
+  const rows = articlesForBrowser.map((a) => ({
+    slug: a.slug,
+    title: a.title,
+    description: a.description,
+    date: a.date,
+    readingMinutes: a.readingMinutes,
+    topic: topicFor(a.category)?.slug ?? 'other',
+    topicName: topicName(a.category),
+    searchText: a.searchText,
+  }))
+
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-28">
-      <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm text-subtext transition hover:text-[var(--color-accent-solid)]">
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Home
-      </Link>
-
-      <header className="mb-12 max-w-3xl">
-        <h1 className="mb-4 text-4xl font-bold leading-tight text-heading md:text-5xl">Writing</h1>
-        <p className="text-lg leading-8 text-subtext">
-          Backend and systems engineering explained in plain English, using problems I hit in production.
+    <main id="main" className="wrap">
+      <PageHead label={<>{rows.length} articles<br />{topics.length} topics</>} title="Writing">
+        <p className="dek mt-4 max-w-3xl">{DESCRIPTION}</p>
+        <p className="mt-3 text-sm">
+          <a href="/writing/feed.xml" className="lnk">
+            Follow by RSS
+          </a>
         </p>
-      </header>
+      </PageHead>
 
-      <WritingBrowser items={articlesForBrowser} />
+      <section aria-label="Latest article" className="split border-t border-rule py-10">
+        <div className="meta">Latest</div>
+        <Link href={`/writing/${latest.slug}`} className="group grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-10">
+          <span>
+            <span className="meta block" style={{ color: 'var(--signal)' }}>
+              {topicName(latest.category)}
+            </span>
+            <span className="t2 mt-2 block group-hover:underline">{latest.title}</span>
+            <span className="dek mt-3 block">{latest.description}</span>
+            <span className="meta mt-3 block">
+              {formatDate(latest.date)}, {latest.readingMinutes} min read
+            </span>
+          </span>
+          <span className="shot block self-start">
+            <Image
+              src={cover}
+              alt=""
+              width={latest.coverWidth ?? 1200}
+              height={latest.coverHeight ?? 630}
+              unoptimized={!latest.cover}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              priority
+            />
+          </span>
+        </Link>
+      </section>
 
-      {externalPosts.length > 0 && (
-        <section className="mt-16" aria-label="Also published elsewhere">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-widest text-subtext">Also published elsewhere</h2>
-          <ul className="space-y-3">
-            {externalPosts.map((post) => (
-              <li key={post.link}>
-                <a
-                  href={post.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group glass flex items-center justify-between gap-4 p-4 transition hover:border-[var(--color-accent-solid)]"
-                >
-                  <span className="text-heading transition-colors group-hover:text-[var(--color-accent-solid)]">{post.title}</span>
-                  <span className="flex shrink-0 items-center gap-2 text-xs text-subtext">
-                    {post.platform}, {post.date} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section aria-label="All articles" className="split border-t border-rule py-10">
+        <div className="meta">All articles</div>
+        <div>
+          <WritingBrowser articles={rows} />
+          {externalPosts.length > 0 && (
+            <ul className="mt-8 space-y-2">
+              {externalPosts.map((p) => (
+                <li key={p.link}>
+                  <a href={p.link} target="_blank" rel="noopener noreferrer" className="lnk">
+                    {p.title} ({p.platform})
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
 
-      <div className="mt-20">
-        <Footer />
-      </div>
-    </div>
+      <Footer />
+    </main>
   )
 }

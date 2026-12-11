@@ -20,18 +20,23 @@ components.
 
 ## Routes
 
+The design is called "The Engineering Record": three kinds of content (work, writing, decisions) and two pages about the
+author. Light theme by default, dark behind a switch.
+
 | Route | File | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | Single page of sections: Hero, Projects, Experience, Featured Writing, Journey, Skills, Achievements, Open Source, Contact |
-| `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Client page. Reads one project from `src/lib/projects/` |
-| `/open-source` | `src/app/open-source/page.tsx` | Data in `src/lib/opensource/` |
-| `/writing` | `src/app/writing/page.tsx` | Article index with search, filters, sort |
-| `/writing/[slug]` | `src/app/writing/[slug]/page.tsx` | Statically generated from `generateStaticParams` |
-| `/writing/[slug]/og` | `.../og/route.tsx` | Branded 1200x630 share image, `ImageResponse`, `force-static` |
-| `/writing/feed.xml` | `src/app/writing/feed.xml/route.ts` | RSS. Advertised in `<head>` only, not shown as a visible link |
+| `/` | `src/app/page.tsx` | Identity and measured results first, then work, decisions, writing, experience, contact |
+| `/work`, `/work/[slug]` | `src/app/work/` | Case studies from `src/lib/work/` |
+| `/decisions`, `/decisions/[id]` | `src/app/decisions/` | Decision records from `src/lib/decisions/` |
+| `/writing`, `/writing/[slug]`, `/writing/topic/[topic]` | `src/app/writing/` | Articles from `src/lib/articles/`, topics in `src/lib/writing.ts` |
+| `/writing/[slug]/og`, `/writing/feed.xml` | `src/app/writing/` | Share image and RSS |
+| `/about`, `/about/experience`, `/about/open-source` | `src/app/about/` | Jobs in `src/lib/experience.ts` |
+| `/contact` | `src/app/contact/` | Three intents, one form |
 | `/r/[slug]` | `src/app/r/[slug]/page.tsx` | Unlisted outreach pages (`noindex`), data in `src/lib/outreach/` |
-| `/api/contact` | `src/app/api/contact/route.ts` | Contact form, sends mail through Nodemailer using `SMTP_*` env vars |
-| `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `robots.ts` | Built from project and article metadata |
+| `/api/contact` | `src/app/api/contact/route.ts` | Sends mail through Nodemailer using `SMTP_*` env vars |
+| `/llms.txt`, `/sitemap.xml`, `/robots.txt` | `src/app/` | Built from the same data |
+
+Old `/projects/*`, `/writing/*` and `/open-source` links redirect in `next.config.js`.
 
 ## Data model
 
@@ -39,41 +44,48 @@ Content lives in code so it is type-checked and reviewed like code.
 
 ```
 src/lib/
-  projects/        one file per case study + types.ts + index.ts (registry)
-  articles/        one file per article + types.ts + index.ts + format.ts
-  outreach/        one file per company page + types.ts + index.ts
-  opensource/      merged pull requests
-  seo.ts           SITE_URL, SITE_NAME, social links, default OG image
-  analytics.ts, posthog-server.ts
+  work/          one case study per file (what the work pages show)
+  decisions/     decision records (DR-001 and up)
+  articles/      one file per article + types + index
+  writing.ts     plain topic names for articles and what they link to
+  experience.ts  jobs, education, awards
+  capabilities.ts  "What I do" and the AI work on the home page
+  impact.ts      countries, companies, business impact and people skills
+  evidence.ts    the Measured / Shipped / Design goal labels
+  projects/      older long project data; still used for outreach cards and the Intimec layer table
+  outreach/      one file per company page
+  opensource/    merged pull requests
+  search.ts      builds the search index at build time
+  now.ts         what I am doing at the moment, shown on the home page
+  site.ts, seo.ts
 ```
 
-- **Projects.** `src/lib/projects/types.ts` defines `Project`. `index.ts` exports `projectsMetadata` (light, used by lists
-  and the sitemap) and `getProject(slug)` (full). Adding a project means: a new file, an entry in both exports, assets in
-  `public/<name>Project/`.
-- **Articles.** A typed block list (`h2`, `h3`, `p`, `ul`, `ol`, `code`, `callout`, `jargon`, `diagram`, `table`,
-  `metrics`). `ArticleBody` renders blocks, `Inline` parses `` `code` ``, `**bold**` and `[label](url)` inside text.
-  `ogLines`, `ogDescription` and optional `ogPhones` drive the generated header image.
-- **Outreach pages.** Per-company pages rendered by one template, registered in `src/lib/outreach/index.ts`.
-- **Legacy.** `src/lib/projects.ts` is an old single-file copy of the project data. Nothing imports it. The source of
-  truth is `src/lib/projects/`. Do not edit the legacy file.
+- **Every number carries a label** (`evidence.ts`). Use "measured" only when there is a before and after with a method.
+  Add the method to the "How I measure" table on `/about`.
+- **A new case study** is a file in `src/lib/work/` plus a line in `index.ts`.
+- **A new decision** is one object in `src/lib/decisions/`. The last option in `options` is the chosen one.
+- **Articles** are typed block lists (`h2`, `h3`, `p`, `ul`, `ol`, `code`, `callout`, `jargon`, `diagram`, `table`,
+  `metrics`). `ArticleBody` renders them and `Inline` handles `code`, **bold** and links.
+- **Legacy.** `src/lib/projects.ts` is not imported. Do not edit it.
 
 ## UI structure
 
 ```
 src/components/
-  *.tsx              page sections and shared UI (Hero, Experience, ProjectsGrid, Navbar, ...)
-  articles/          article rendering, cards, search/filter browser, reading progress
-  outreach/          OutreachTemplate
-  FeedLatencyDemo.tsx  interactive Cunocovo feed replay (used on the Cunocovo case study)
+  site/        header, search, shared pieces (Section, PageHead, Evidence), lists, system map, contact panel
+  articles/    article body, writing browser, contents list, reading progress, copy button, summarize with AI
+  outreach/    OutreachTemplate
+  FeedLatencyDemo.tsx  interactive feed replay on the Cunocovo case study
 ```
 
-- `layout.tsx` is a server component. It wraps the app in `ThemeProvider` and `ClientLayoutWrapper`.
-- Anything using state, effects, Framer Motion or browser APIs is a client component (`'use client'`).
-- Theme: CSS variables in `globals.css` switch on `data-theme`. Components use variables, never hard-coded colours.
+- Design tokens (paper, ink, rule, signal, amber) and component classes (`.wrap`, `.split`, `.sec`, `.card`, `.ev`,
+  `.btn`) are in `globals.css`. Fonts are Newsreader, IBM Plex Sans and IBM Plex Mono through `next/font`.
+- Light is the default. A saved dark choice is applied before paint by a small script in `layout.tsx`.
+- Search and the mobile menu use the native `dialog` element (focus trap and Escape come with it).
 
 ## Client-side behaviours worth knowing
 
-- **Writing browser** syncs search, category, tag and sort to the URL with `history.replaceState`, restoring them after
+- **Writing browser** syncs search, topic and sort to the URL with `history.replaceState`, restoring them after
   hydration so a filtered view can be shared.
 - **Reading progress** listens to scroll events directly (no `requestAnimationFrame` throttle, so it also updates in
   background panes).
@@ -117,6 +129,14 @@ Secrets belong in Vercel project settings, never in the repo. Gitleaks scans ful
 
 - Branch protection cannot be enabled while the repo is private on a free plan. `scripts/security/enable-branch-protection.sh`
   is ready for when that changes.
-- `SITE_URL` in `src/lib/seo.ts` points at `talha-atif.vercel.app` while the primary domain is `talhaatif.tech`.
   Canonical URLs, the sitemap and the RSS feed use it. Decide which host is canonical before changing it.
 - `src/lib/projects.ts` is dead code kept for now.
+
+## Search engines
+
+- `SITE_URL` is `https://www.talhaatif.tech`. Every canonical address, sitemap entry and share card is built from it.
+- Give each new page its metadata with `pageMeta` from `src/lib/seo.ts`. The root layout sets no canonical on purpose,
+  so a page can never inherit the home page's address by mistake.
+- Structured data: Person and WebSite in the layout, ProfilePage on About, TechArticle on articles, and breadcrumbs on
+  case studies, decisions and articles.
+- The default share image is generated by `src/app/og/route.tsx`.

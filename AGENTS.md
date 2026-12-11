@@ -52,14 +52,17 @@ Run lint, typecheck, `security:check` and build before saying work is done. Repo
 
 | Need | Go to |
 |---|---|
-| Add or edit a project case study | `src/lib/projects/` (see architecture.md, "Data model") |
-| Add or edit an article | `src/lib/articles/` |
+| Add or edit a case study | `src/lib/work/` |
+| Add a decision record | `src/lib/decisions/` |
+| Add or edit an article | `src/lib/articles/` (topic names in `src/lib/writing.ts`) |
+| Jobs, education, awards | `src/lib/experience.ts` |
+| "What I am doing now" on the home page | `src/lib/now.ts` |
+| Page titles, descriptions, canonical address, share cards | `src/lib/seo.ts` (`pageMeta`) |
 | Add an outreach page | `src/lib/outreach/` |
-| Site-wide metadata and URLs | `src/lib/seo.ts` |
-| Theme colours | `src/app/globals.css` (CSS variables, dark and light) |
-| Security tooling | `scripts/security/`, `.github/workflows/security.yml`, `.husky/` |
+| Colours, fonts, shared classes | `src/app/globals.css`, `tailwind.config.js` |
+| Security tooling | `scripts/security/`, `.github/workflows/`, `.husky/` |
 
-`src/lib/projects.ts` is legacy and unused. Edit `src/lib/projects/*` instead.
+Write site copy in plain, easy English. Keep sentences short. `src/lib/projects.ts` is legacy and unused.
 
 ## Definition of done
 

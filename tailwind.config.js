@@ -4,7 +4,7 @@ module.exports = {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
-  darkMode: 'class',
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
@@ -20,17 +20,25 @@ module.exports = {
         glass: 'var(--color-surface)',
         edge: 'var(--color-border)',
         'edge-strong': 'var(--color-border-strong)',
+        paper: 'var(--paper)',
+        sheet: 'var(--sheet)',
+        ink: 'var(--ink)',
+        ink2: 'var(--ink2)',
+        ink3: 'var(--ink3)',
+        rule: 'var(--rule)',
+        rule2: 'var(--rule2)',
       },
       borderRadius: {
-        base: '12px',
+        base: '2px',
       },
       boxShadow: {
-        soft: '0 6px 20px rgba(2,6,23,0.35)',
+        soft: '0 6px 20px rgba(2,6,23,0.18)',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
-        heading: ['Satoshi', 'Inter', 'ui-sans-serif'],
-        mono: ['Space Grotesk', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-sans)', 'Segoe UI', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-serif)', 'Georgia', 'serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'Consolas', 'monospace'],
       },
     },
   },

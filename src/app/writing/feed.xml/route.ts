@@ -24,7 +24,7 @@ ${a.tags.map((t) => `      <category>${escapeXml(t)}</category>`).join('\n')}
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(`Writing | ${SITE_NAME}`)}</title>
+    <title>${escapeXml(`Writing by ${SITE_NAME}`)}</title>
     <link>${SITE_URL}/writing</link>
     <atom:link href="${SITE_URL}/writing/feed.xml" rel="self" type="application/rss+xml" />
     <description>Articles on backend engineering, authentication, performance and system internals.</description>

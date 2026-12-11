@@ -8,6 +8,15 @@ const nextConfig = {
       },
     ],
   },
+  // Pages moved in the redesign. Old links (shared posts, outreach pages) keep working.
+  async redirects() {
+    return [
+      { source: '/projects/jb-marks-govhub', destination: '/work/govhub', permanent: true },
+      { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
+      { source: '/open-source', destination: '/about/open-source', permanent: true },
+      { source: '/experience', destination: '/about/experience', permanent: true },
+    ]
+  },
   async rewrites() {
     return [
       {

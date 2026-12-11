@@ -41,6 +41,8 @@ export default function ReadingProgress({ targetId }: { targetId: string }) {
   const offset = CIRCUMFERENCE * (1 - percent / 100)
 
   return (
+    <>
+    <div aria-hidden="true" className="fixed left-0 top-16 z-40 h-[3px] print:hidden" style={{ width: `${percent}%`, background: 'var(--signal)' }} />
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -69,5 +71,6 @@ export default function ReadingProgress({ targetId }: { targetId: string }) {
         {done ? '✓' : `${percent}%`}
       </span>
     </button>
+    </>
   )
 }

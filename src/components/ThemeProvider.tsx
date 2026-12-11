@@ -6,42 +6,32 @@ type Theme = 'dark' | 'light'
 interface ThemeContextType {
   theme: Theme
   toggleTheme: () => void
-  mounted: boolean
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Always start at 'dark' so the first client render matches the server-rendered HTML exactly.
-  // The real saved theme is applied after mount (see effect below), avoiding a hydration mismatch.
-  const [theme, setTheme] = useState<Theme>('dark')
-  const [mounted, setMounted] = useState(false)
+  // Light is the default. It matches the server HTML; a saved dark choice is applied before paint by
+  // the inline script in layout.tsx and picked up here after mount.
+  const [theme, setTheme] = useState<Theme>('light')
 
   useEffect(() => {
-    // Reading localStorage here (rather than in useState's initializer) is intentional:
-    // it keeps the first client render identical to the server-rendered HTML, avoiding
-    // a hydration mismatch. This one-time sync-after-mount is the documented exception
-    // to the set-state-in-effect rule for persisted UI preferences.
-    const saved = localStorage.getItem('theme') as Theme | null
-    const initial = saved === 'light' || saved === 'dark' ? saved : 'dark'
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(initial)
-    document.documentElement.setAttribute('data-theme', initial)
-    setMounted(true)
+    if (document.documentElement.getAttribute('data-theme') === 'dark') setTheme('dark')
   }, [])
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light'
-    setTheme(newTheme)
-    localStorage.setItem('theme', newTheme)
-    document.documentElement.setAttribute('data-theme', newTheme)
+    const next: Theme = theme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    document.documentElement.setAttribute('data-theme', next)
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      // private mode: the choice still applies for this visit
+    }
   }
 
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, mounted }}>
-      {children}
-    </ThemeContext.Provider>
-  )
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
 }
 
 export const useTheme = () => {
