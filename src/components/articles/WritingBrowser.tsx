@@ -120,15 +120,13 @@ export default function WritingBrowser({ articles }: { articles: ArticleRow[] })
           {shown.map((n) => (
             <Link key={n.slug} href={`/writing/${n.slug}`} className="row-link md:grid-cols-[minmax(0,1fr)_200px] md:items-baseline">
               <span>
-                <span className="meta block" style={{ color: 'var(--signal)' }}>
-                  {n.topicName}
-                </span>
                 <span className="t3 block">
                   <Highlight text={n.title} tokens={words} />
                 </span>
                 <span className="muted block">
                   <Highlight text={n.description} tokens={words} />
                 </span>
+                <span className="meta block">{n.topicName}</span>
               </span>
               <span className="meta md:text-right">
                 {formatDate(n.date)}, {n.readingMinutes} min

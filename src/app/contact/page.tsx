@@ -20,7 +20,7 @@ export default async function ContactPage({ searchParams }: Props) {
     <main id="main" className="wrap">
       <PageHead
         label="Contact"
-        title="What is this about?"
+        title="What can I help with?"
       >
         <p className="dek mt-3">Pick one so I can reply with what you need. Every option reaches my email.</p>
       </PageHead>

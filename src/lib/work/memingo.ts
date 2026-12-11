@@ -17,7 +17,7 @@ export const memingo: CaseStudy = {
     'Learning words from a list is boring and easy to forget. Memingo ties words to things around you and shows how you are doing.',
   ownedTitle: 'What I worked on',
   owned: [
-    'The leaderboard and the fix for how slow it was',
+    'A much faster leaderboard, with the ranking kept ready in Redis',
     'The chat tutor using Google Gemini',
     'The learning screens in the app and on the web',
   ],

@@ -8,7 +8,7 @@ import { getCaseStudy } from '@/lib/work'
 
 export const metadata: Metadata = pageMeta({
   title: 'Engineering decisions by Talha Atif',
-  description: 'Engineering choices I made on real systems. The problem, the options, what I picked and what it cost.',
+  description: 'Engineering choices I made on real systems. The problem, the options, what I picked and the trade-off.',
   path: '/decisions',
 })
 
@@ -25,7 +25,7 @@ export default function DecisionsPage() {
     <main id="main" className="wrap">
       <PageHead label={<>Decision records<br />{decisions.length} written</>} title="Decision records">
         <p className="dek mt-4 max-w-3xl">
-          Choices I made on real systems. Each one says what the problem was, which options I had, what I picked, what it cost and
+          Choices I made on real systems. Each one says what the problem was, which options I had, what I picked, the trade-off and
           what I learned.
         </p>
       </PageHead>

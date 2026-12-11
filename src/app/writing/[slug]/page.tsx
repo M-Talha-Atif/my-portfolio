@@ -100,10 +100,7 @@ export default async function ArticlePage({ params }: Props) {
 
         <article className="min-w-0 max-w-[44rem]">
           <header>
-            <p className="meta" style={{ color: 'var(--signal)' }}>
-              {topicName(article.category)}
-            </p>
-            <h1 className="t1 mt-3">{article.title}</h1>
+            <h1 className="t1">{article.title}</h1>
             <p className="dek mt-4">{article.description}</p>
             <div className="mt-6 flex items-center gap-3 border-y border-rule py-3">
               <Image src={PHOTO_PATH} alt="" width={40} height={40} className="rounded-full object-cover" />

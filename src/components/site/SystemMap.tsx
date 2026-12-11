@@ -1,3 +1,4 @@
+import { ArrowDown } from 'lucide-react'
 import type { MapLane } from '@/lib/work'
 
 const TONE = { signal: 'var(--signal)', amber: 'var(--amber)' } as const
@@ -12,7 +13,7 @@ export default function SystemMap({ lanes }: { lanes: MapLane[] }) {
           <div key={i}>
             {lane.link && (
               <div className="meta flex items-center gap-2 py-2" style={{ color }}>
-                <span aria-hidden="true">↓</span>
+                <ArrowDown size={14} aria-hidden="true" />
                 {lane.link}
               </div>
             )}

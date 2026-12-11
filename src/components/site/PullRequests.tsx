@@ -23,8 +23,8 @@ export default function PullRequests({ items }: { items: OpenSourceContribution[
         ))}
       </div>
       {repos.map((repo) => (
-        <section key={repo} className="mt-8 grid gap-3 border-t border-ink pt-4 xl:grid-cols-[220px_1fr] xl:gap-8">
-          <div>
+        <section key={repo} className="mt-8 border-t border-ink pt-4">
+          <div className="mb-3">
             <h2 className="t3">{repo}</h2>
             <p className="meta">{shown.filter((c) => c.repo === repo).length} merged</p>
           </div>
@@ -48,10 +48,6 @@ export default function PullRequests({ items }: { items: OpenSourceContribution[
                   </span>
                   <span className="meta md:text-right">
                     {kindOf(c.category)}
-                    <br />
-                    {c.linesAdded} added
-                    <br />
-                    {c.linesRemoved} removed
                   </span>
                 </a>
               ))}

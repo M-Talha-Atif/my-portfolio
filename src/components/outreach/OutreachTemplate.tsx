@@ -260,7 +260,7 @@ export default function OutreachTemplate({ data }: { data: OutreachPage }) {
         className="py-8 border-t border-[var(--color-border)]"
       >
         <h2 className="text-xl font-semibold mb-3">Relevant evidence</h2>
-        <p className="text-subtext leading-relaxed max-w-3xl mb-6">
+        <p className="text-subtext leading-relaxed max-w-[62ch] mb-6">
           <Emphasis text={data.relevantEvidence.intro} />
         </p>
 
@@ -285,7 +285,7 @@ export default function OutreachTemplate({ data }: { data: OutreachPage }) {
           </div>
 
           <div className="px-6 md:px-8 py-6 border-t border-[var(--color-border)]">
-            <p className="text-sm text-subtext leading-relaxed">
+            <p className="max-w-[62ch] text-sm text-subtext leading-relaxed">
               <Emphasis text={data.relevantEvidence.overlap} />
             </p>
           </div>
@@ -337,21 +337,21 @@ export default function OutreachTemplate({ data }: { data: OutreachPage }) {
               <Emphasis text={data.realDecision.problem} />
             </span>
           </p>
-          <p className="mt-4">
+          <p className="mt-4 max-w-[62ch]">
             <span className="text-[var(--color-subtext-on-dark)]">decision</span>
             <span className="text-[var(--color-subtext-on-dark)]"> → </span>
             <span className="text-[var(--color-text-on-dark)]">
               <Emphasis text={data.realDecision.decision} />
             </span>
           </p>
-          <p className="mt-4">
+          <p className="mt-4 max-w-[62ch]">
             <span className="text-[var(--color-subtext-on-dark)]">trade-off</span>
             <span className="text-[var(--color-subtext-on-dark)]"> → </span>
             <span className="text-[var(--color-text-on-dark)]">
               <Emphasis text={data.realDecision.tradeoff} />
             </span>
           </p>
-          <p className="mt-4">
+          <p className="mt-4 max-w-[62ch]">
             <span className="text-[#cfffdc]">result</span>
             <span className="text-[var(--color-subtext-on-dark)]"> → </span>
             <span className="text-[var(--color-text-on-dark)]">
@@ -413,7 +413,7 @@ export default function OutreachTemplate({ data }: { data: OutreachPage }) {
               className="glass rounded-2xl border border-[var(--color-border)] p-6 flex flex-col h-full"
             >
               <span
-                className={`self-start text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-4 ${TIER_STYLES[path.tier]}`}
+                className={`self-start text-xs font-semibold px-2.5 py-1 rounded-full mb-4 ${TIER_STYLES[path.tier]}`}
               >
                 {path.tier}
               </span>

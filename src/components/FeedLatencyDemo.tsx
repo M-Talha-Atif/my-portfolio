@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Check } from 'lucide-react'
 
 // A replay of the Cunocovo feed fix. The two end-to-end figures (3,000 ms before, 700 ms after) were
 // measured in production. How that gap divides between the four fixes is an illustration: each fix
@@ -135,7 +136,7 @@ export default function FeedLatencyDemo() {
         <div className="min-w-0">
           {/* fixes */}
           <div className="flex items-center justify-between mb-2">
-            <div className="font-mono text-[11px] uppercase tracking-widest text-subtext">fixes applied</div>
+            <div className="text-sm font-semibold text-subtext">fixes applied</div>
             <div className="flex gap-3 font-mono text-xs">
               <button type="button" onClick={() => preset(NONE)} className="text-subtext hover:text-heading underline-offset-4 hover:underline">
                 before
@@ -145,7 +146,7 @@ export default function FeedLatencyDemo() {
               </button>
             </div>
           </div>
-          <ul className="border border-[var(--color-border)] rounded-base divide-y divide-[var(--color-border)] mb-6">
+          <ul className="border-y border-[var(--color-border)] divide-y divide-[var(--color-border)] mb-6">
             {FIXES.map((fx) => {
               const on = fixes[fx.key]
               return (
@@ -165,7 +166,7 @@ export default function FeedLatencyDemo() {
                           : 'border-[var(--color-border-strong)] text-transparent'
                       }`}
                     >
-                      &#10003;
+                      <Check size={12} strokeWidth={3} />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-medium text-heading">{fx.label}</span>
@@ -179,10 +180,10 @@ export default function FeedLatencyDemo() {
 
           {/* waterfall */}
           <div className="flex items-center justify-between mb-2">
-            <div className="font-mono text-[11px] uppercase tracking-widest text-subtext">request waterfall</div>
+            <div className="text-sm font-semibold text-subtext">request waterfall</div>
             <div className="font-mono text-[11px] text-subtext">0 to {SCALE_MS / 1000}s</div>
           </div>
-          <div className="relative border border-[var(--color-border)] rounded-base p-3 overflow-hidden">
+          <div className="relative border-y border-[var(--color-border)] py-3 overflow-hidden">
             <div className="space-y-2">
               {rows.map((r, i) => {
                 const start = starts[i]
@@ -192,7 +193,7 @@ export default function FeedLatencyDemo() {
                   <div key={r.id} className="grid grid-cols-[104px_minmax(0,1fr)_52px] sm:grid-cols-[120px_minmax(0,1fr)_56px] items-center gap-2">
                     <div className="min-w-0">
                       <div className="text-xs text-heading truncate">{r.label}</div>
-                      <div className="font-mono text-[10px] text-subtext truncate" title={r.note}>{r.note}</div>
+                      <div className="font-mono text-xs text-subtext truncate" title={r.note}>{r.note}</div>
                     </div>
                     <div className="relative h-4">
                       <div className="absolute inset-y-0 left-0 right-0 border-b border-dashed border-[var(--color-border)] top-1/2" />
@@ -214,7 +215,7 @@ export default function FeedLatencyDemo() {
               })}
             </div>
             {running && (
-              <div className="pointer-events-none absolute inset-3 grid grid-cols-[104px_minmax(0,1fr)_52px] sm:grid-cols-[120px_minmax(0,1fr)_56px] gap-2" aria-hidden>
+              <div className="pointer-events-none absolute inset-x-0 inset-y-3 grid grid-cols-[104px_minmax(0,1fr)_52px] sm:grid-cols-[120px_minmax(0,1fr)_56px] gap-2" aria-hidden>
                 <div />
                 <div className="relative">
                   <div className="absolute -top-1 -bottom-1 w-px bg-[var(--color-heading)]/70" style={{ left: `${Math.min(1, elapsed / SCALE_MS) * 100}%` }} />
@@ -249,7 +250,7 @@ export default function FeedLatencyDemo() {
 
         {/* feed + run log */}
         <div className="min-w-0">
-          <div className="font-mono text-[11px] uppercase tracking-widest text-subtext mb-2">what the user sees</div>
+          <div className="text-sm font-semibold text-subtext mb-2">what the user sees</div>
           <div className="border border-[var(--color-border)] rounded-base p-3 h-[318px] overflow-hidden">
             {done ? (
               <ul className="space-y-3" aria-label="Feed loaded">
@@ -259,7 +260,7 @@ export default function FeedLatencyDemo() {
                     <div className="min-w-0">
                       <div className="text-xs text-heading truncate">@{p.handle}</div>
                       <div className="text-xs text-subtext leading-snug">{p.caption}</div>
-                      <div className="font-mono text-[10px] text-subtext mt-0.5">{p.likes} likes</div>
+                      <div className="font-mono text-xs text-subtext mt-0.5">{p.likes} likes</div>
                     </div>
                   </li>
                 ))}
@@ -278,11 +279,11 @@ export default function FeedLatencyDemo() {
               </ul>
             )}
           </div>
-          <div className="font-mono text-[10px] text-subtext mt-2">
+          <div className="font-mono text-xs text-subtext mt-2">
             {done ? `first post painted at ${firstPostAt.toLocaleString()} ms` : 'sample posts'}
           </div>
 
-          <div className="font-mono text-[11px] uppercase tracking-widest text-subtext mt-6 mb-2">runs</div>
+          <div className="text-sm font-semibold text-subtext mt-6 mb-2">runs</div>
           {log.length === 0 ? (
             <div className="text-xs text-subtext">Nothing sent yet.</div>
           ) : (
@@ -301,8 +302,8 @@ export default function FeedLatencyDemo() {
       </div>
 
       <p className="text-xs text-subtext leading-relaxed mt-6 max-w-3xl border-t border-[var(--color-border)] pt-4">
-        The 3,000 ms and 700 ms figures are the measured before and after on production. How the 2,300 ms divides between
-        the four fixes is only an illustration, because I shipped them together and did not time each one alone.
+        The 3,000 ms before and 700 ms after were measured in production. I shipped the four fixes together,
+        so the split between them is an illustration.
       </p>
 
       <style>{`@keyframes feedIn { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }

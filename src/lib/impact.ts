@@ -84,3 +84,18 @@ export const peopleSkills = [
     href: '/about/open-source',
   },
 ]
+
+// Copied word for word from the recommendation on LinkedIn. Never edit the wording.
+export const recommendation = {
+  name: 'Aymen Hergli',
+  role: 'Full Stack Developer',
+  note: 'Worked on the same team. Written on LinkedIn, March 2026.',
+  profile: 'https://www.linkedin.com/in/aymen-hergli-bbb937227/',
+  short:
+    'Talha is the kind of engineer you can trust with critical tasks, he’s focused, detail‑oriented, and always looking to improve both the product and himself.',
+  full: [
+    'I’ve had the chance to work closely with Muhammad Talha, and he is one of the most reliable and skilled engineers I’ve collaborated with. He brings strong expertise in Spring Boot, microservices, distributed systems, React, and Next.js, and consistently delivers high‑quality work.',
+    'What stands out most about Talha is his combination of technical depth, ownership, and teamwork. Whenever we worked on complex backend or full‑stack features, he approached problems with clarity, structured thinking, and a genuinely collaborative attitude. He is quick to understand requirements, proactive in proposing solutions, and always willing to help the team when needed.',
+    'Talha is the kind of engineer you can trust with critical tasks, he’s focused, detail‑oriented, and always looking to improve both the product and himself. I wholeheartedly recommend him, and I’m confident he will be an asset to any team.',
+  ],
+}

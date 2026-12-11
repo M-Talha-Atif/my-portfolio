@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import type { Block, CalloutTone } from '@/lib/articles/types'
 import Inline from './Inline'
 import FlowDiagram from './FlowDiagram'
@@ -17,7 +18,7 @@ const calloutStyle: Record<CalloutTone, string> = {
   note: 'call',
 }
 
-const prose = 'font-serif text-[1.18rem] leading-[1.7] text-ink'
+const prose = 'max-w-[60ch] font-serif text-[1.18rem] leading-[1.7] text-ink'
 
 function renderBlock(block: Block, i: number) {
   switch (block.type) {
@@ -70,7 +71,7 @@ function renderBlock(block: Block, i: number) {
           <div className="meta mb-1" style={{ color: 'var(--ink)' }}>
             {block.title}
           </div>
-          <p className="leading-7">
+          <p className="max-w-[62ch] leading-7">
             <Inline text={block.text} />
           </p>
         </aside>
@@ -81,7 +82,7 @@ function renderBlock(block: Block, i: number) {
           <div className="meta mb-1" style={{ color: 'var(--signal)' }}>
             <span aria-hidden="true">🚨 </span>Jaggy jaggy alert: {block.term}
           </div>
-          <p className="leading-7">
+          <p className="max-w-[62ch] leading-7">
             <Inline text={block.text} />
           </p>
         </aside>
@@ -123,9 +124,7 @@ function renderBlock(block: Block, i: number) {
               <div className="text-sm font-semibold">{m.label}</div>
               <div className="mt-2 flex items-baseline gap-3">
                 <span className="text-sm text-ink3 line-through">{m.before}</span>
-                <span aria-hidden="true" className="text-ink3">
-                  →
-                </span>
+                <ArrowRight size={16} className="self-center text-ink3" aria-hidden="true" />
                 <span className="t3">{m.after}</span>
               </div>
               {m.note && <div className="mt-2 text-xs text-ink3">{m.note}</div>}

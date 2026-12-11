@@ -63,7 +63,7 @@ export const intimec: CaseStudy = {
   video: 'OK640zuXBr8',
   screens: [
     { src: '/intimecProject/screens/dashboard.jpg', caption: 'Overview of risk and compliance', width: 1400, height: 646 },
-    { src: '/intimecProject/screens/access-requests.jpg', caption: 'Access Portal requests and their status', width: 1400, height: 646 },
+    { src: '/intimecProject/screens/access-portal.jpg', caption: 'Access Portal, where people pick what to ask for', width: 1400, height: 646 },
     { src: '/intimecProject/screens/role-catalogue.jpg', caption: 'Role catalogue', width: 1400, height: 646 },
     { src: '/intimecProject/screens/workflow-designer.jpg', caption: 'Approval workflow designer', width: 1400, height: 646 },
   ],

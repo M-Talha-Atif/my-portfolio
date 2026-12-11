@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { companies, countries, impact, peopleSkills } from '@/lib/impact'
+import { companies, countries, impact, peopleSkills, recommendation } from '@/lib/impact'
 
 export function WorkedWith() {
   return (
@@ -65,5 +65,25 @@ export function PeopleSkills() {
         </Link>
       ))}
     </div>
+  )
+}
+
+/** What a teammate wrote. The short form is for the home page. */
+export function Recommendation({ full = false }: { full?: boolean }) {
+  return (
+    <figure className="sec split">
+      <div aria-hidden="true" />
+      <div className="max-w-3xl">
+        <blockquote cite={recommendation.profile} className={full ? 'max-w-[62ch] space-y-3 text-[1.05rem] leading-relaxed' : 't2'}>
+          {full ? recommendation.full.map((p) => <p key={p}>{p}</p>) : <p>&ldquo;{recommendation.short}&rdquo;</p>}
+        </blockquote>
+        <figcaption className="mt-4 text-sm text-ink2">
+          <a href={recommendation.profile} target="_blank" rel="noopener noreferrer" className="lnk">
+            {recommendation.name}
+          </a>
+          , {recommendation.role}. {recommendation.note}
+        </figcaption>
+      </div>
+    </figure>
   )
 }

@@ -21,16 +21,15 @@ export default function OpenSourcePage() {
             <Link href="/about">About</Link> / open source
           </>
         }
-        title={`${openSourceContributions.length} merged pull requests in projects I don’t own`}
+        title={`${openSourceContributions.length} merged pull requests in open source projects`}
       >
-        <p className="dek mt-4 max-w-3xl">
-          The work here is following someone else&rsquo;s rules and checking what the code really does before changing anything.
+        <p className="dek mt-4">
+          Accepted by the maintainers of Apache Checkstyle and OpenSRE. I check how the code is really used before I change it.
         </p>
       </PageHead>
       <section aria-label="Pull requests" className="split border-t border-rule py-8">
-        <p className="meta">By project</p>
-        <div>
-          <PullRequests items={openSourceContributions} />
+        <div className="lg:col-start-2">
+          <PullRequests items={[...openSourceContributions].sort((a, b) => Number(b.featured) - Number(a.featured))} />
         </div>
       </section>
       <Footer />

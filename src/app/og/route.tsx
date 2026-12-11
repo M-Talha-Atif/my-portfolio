@@ -10,7 +10,7 @@ export async function GET() {
 
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#f7f5f0', color: '#16181b', padding: 72, gap: 56, alignItems: 'center' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#ffffff', color: '#16181b', padding: 72, gap: 56, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
           <div style={{ display: 'flex', fontSize: 30, color: '#1d6b4f' }}>Senior Full Stack Software Engineer</div>
           <div style={{ display: 'flex', fontSize: 76, marginTop: 20, letterSpacing: -2 }}>Muhammad Talha Atif</div>
