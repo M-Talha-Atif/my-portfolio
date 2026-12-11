@@ -126,8 +126,8 @@ export default function Search({ items }: { items: SearchItem[] }) {
                 href={r.href}
                 onClick={close}
                 onMouseEnter={() => setActive(i)}
-                className={`-mx-2 block border-l-2 px-2 py-2 ${i === active ? 'bg-sheet' : 'border-transparent'}`}
-                style={i === active ? { borderLeftColor: 'var(--signal)' } : undefined}
+                className="-mx-2 block px-2 py-2"
+                style={i === active ? { background: 'var(--signal-tint)' } : undefined}
               >
                 <span className="block text-[0.95rem]">{r.title}</span>
                 <span className="block text-xs text-ink3">{r.detail}</span>

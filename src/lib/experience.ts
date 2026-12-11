@@ -76,6 +76,5 @@ export const education = {
 export const recognition = [
   { name: 'App Development Hackathon 2025', detail: 'Runner up. Organised by Punjab University.' },
   { name: 'ICPC Asia Topi, online round', detail: 'Ranked in the top 110 teams.' },
-  { name: 'Calico Berkeley speed coding', detail: 'Top 200. I solved 3 of the 9 problems.' },
-  { name: 'Meta Hacker Cup 2024', detail: 'Competed.' },
+  { name: 'Calico Berkeley speed coding', detail: 'Placed in the top 200.' },
 ]

@@ -4,7 +4,7 @@ export const capabilities = [
   {
     title: 'Understand the business',
     text: 'I join client and founder meetings, ask what really matters, and turn it into a clear plan the team can build.',
-    proof: { label: 'How I work', href: '/about' },
+    proof: { label: 'How I work', href: '/about#how' },
   },
   {
     title: 'Frontend and mobile',

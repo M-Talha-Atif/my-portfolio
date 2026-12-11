@@ -1,20 +1,19 @@
-/* "The Engineering Record": warm paper and ink by default, a dark theme behind a switch. */
+/* "The Engineering Record": white paper and ink by default, a dark theme behind a switch. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --paper: #f7f5f0;
-  --sheet: #ffffff;
+  --paper: #ffffff;
+  --sheet: #f7f7f6;
   --ink: #16181b;
   --ink2: #3e434a;
   --ink3: #656a71;
-  --rule: #dedad1;
-  --rule2: #c9c4b8;
-  --signal: #1d6b4f;
-  --logo-claude: #d97757;
-  --logo-gemini: #4285f4;
-  --logo-perplexity: #1fb8cd;
+  --rule: #e3e3e1;
+  --rule2: #cdcdca;
+  /* The site's own colour. Buttons, links and highlights all use it. */
+  --accent: #1d6b4f;
+  --signal: var(--accent);
   --signal-tint: #e3efe8;
   --signal-rule: #9cc2b1;
   --amber: #96480f;
@@ -35,8 +34,8 @@
   --color-on-accent: #ffffff;
   --color-border: var(--rule);
   --color-border-strong: var(--rule2);
-  --color-nav-bg: rgba(247, 245, 240, 0.96);
-  --color-nav-bg-solid: #f7f5f0;
+  --color-nav-bg: rgba(255, 255, 255, 0.96);
+  --color-nav-bg-solid: #ffffff;
   --color-nav-border: var(--rule);
   --color-tooltip-bg: #16181b;
   --color-tooltip-text: #f7f5f0;
@@ -54,7 +53,8 @@
   --ink3: #8d929a;
   --rule: #2a2c30;
   --rule2: #3a3d42;
-  --signal: #cfffdc;
+  --accent: #cfffdc;
+  --signal: var(--accent);
   --signal-tint: #132a20;
   --signal-rule: #3f6b57;
   --amber: #e8b48c;
@@ -86,6 +86,7 @@ h1,
 h2,
 h3,
 h4 {
+  text-wrap: balance;
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -95,6 +96,32 @@ code,
 pre,
 kbd {
   font-family: var(--font-mono), Consolas, monospace;
+}
+
+p,
+li,
+dd,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+
+/* Browser controls take the site's colours instead of their defaults. */
+html {
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  scrollbar-color: var(--rule2) var(--paper);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink3);
+  opacity: 1;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--color-on-accent);
 }
 
 :focus-visible {
@@ -160,6 +187,18 @@ kbd {
   }
 
   /* ---------- type ---------- */
+  /* Keep reading lines under about 80 characters. */
+  .dek,
+  .muted,
+  .bullets li {
+    max-width: 62ch;
+  }
+  .t1,
+  .t2,
+  .t3,
+  .disp {
+    text-wrap: balance;
+  }
   .disp {
     font: 500 clamp(2.15rem, 1.1rem + 3.4vw, 3.75rem) / 1.07 var(--font-serif), Georgia, serif;
     letter-spacing: -0.02em;
@@ -185,9 +224,8 @@ kbd {
     color: var(--ink2);
   }
   .meta {
-    font: 500 11.5px/1.5 var(--font-mono), monospace;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
+    line-height: 1.5;
     color: var(--ink3);
   }
   .muted {
@@ -198,7 +236,7 @@ kbd {
   .read p {
     font: 400 1.15rem/1.65 var(--font-serif), Georgia, serif;
     margin-bottom: 1rem;
-    max-width: 68ch;
+    max-width: 62ch;
   }
   .lnk {
     color: var(--signal);
@@ -230,11 +268,13 @@ kbd {
     background: var(--sheet);
   }
   .btn-p {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--color-on-accent);
   }
   .btn-p:hover {
-    background: var(--ink2);
+    background: var(--accent);
+    filter: brightness(0.9);
   }
   .btn-s {
     min-height: 36px;
@@ -271,16 +311,15 @@ kbd {
     border-color: var(--ink);
   }
   .chip[aria-pressed='true'] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--color-on-accent);
   }
   .chip i {
     font-style: normal;
-    font-family: var(--font-mono), monospace;
-    font-size: 11px;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     margin-left: 6px;
-    opacity: 0.65;
   }
   .field {
     width: 100%;
@@ -304,9 +343,8 @@ kbd {
     border-radius: 2px;
     background: var(--sheet);
     color: var(--ink2);
-    font: 500 10px/1.3 var(--font-mono), monospace;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    line-height: 1.3;
     white-space: nowrap;
   }
   .ev-measured {
@@ -342,16 +380,6 @@ kbd {
   a.row-link:hover {
     background: var(--sheet);
   }
-  a.row-link .arrow {
-    transition: transform 0.12s ease-out;
-  }
-  a.row-link:hover .arrow {
-    transform: translateX(3px);
-  }
-  .arrow {
-    font-family: var(--font-mono), monospace;
-    color: var(--ink3);
-  }
   .card {
     border: 1px solid var(--rule2);
     border-radius: 2px;
@@ -378,12 +406,12 @@ kbd {
     height: auto;
   }
   .call {
-    border-left: 3px solid var(--signal);
+    border: 1px solid var(--signal-rule);
     background: var(--signal-tint);
     padding: 14px 18px;
   }
   .call-amber {
-    border-left-color: var(--amber);
+    border-color: var(--amber-rule);
     background: var(--amber-tint);
   }
   .bullets {

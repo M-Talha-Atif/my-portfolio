@@ -9,8 +9,8 @@ export const EVIDENCE_LABEL: Record<EvidenceLevel, string> = {
 
 export const EVIDENCE_MEANING: Record<EvidenceLevel, string> = {
   measured: 'I compared before and after, with logs, a profiler, test runs or timed requests.',
-  shipped: 'It is built and released. There is no before and after number for it.',
-  goal: 'It is what the system is designed for, not a number I have measured in use.',
+  shipped: 'Built and released as part of the product.',
+  goal: 'What the system is designed to handle.',
 }
 
 export type Result = {

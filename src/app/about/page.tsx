@@ -3,8 +3,9 @@ import { pageMeta } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
-import { PeopleSkills, WorkedWith } from '@/components/site/People'
+import { PeopleSkills, Recommendation, WorkedWith } from '@/components/site/People'
 import { Evidence, MoreLink, Section } from '@/components/site/ui'
+import { capabilities } from '@/lib/capabilities'
 import { EVIDENCE_MEANING } from '@/lib/evidence'
 import { education, recognition } from '@/lib/experience'
 import { PHOTO_PATH } from '@/lib/site'
@@ -83,9 +84,9 @@ export default function AboutPage() {
               matters, and build it across the frontend, the backend, AI and the infrastructure.
             </p>
             <p>
-              I started with Android at HannSoft, building small apps for clients in different countries. I joined the client
-              meetings myself to understand what they needed. That is where I learned that building something a real person depends
-              on is very different from finishing a tutorial.
+              I started with Android at HannSoft, building apps for clients in different countries. I joined the client
+              meetings myself to understand what they needed. That is where I learned to build
+              things that real people depend on.
             </p>
             <p>
               Then I built <Link href="/work/moodly" className="lnk">Moodly</Link> on my own. It taught me how services talk through
@@ -109,7 +110,25 @@ export default function AboutPage() {
         </aside>
       </div>
 
-      <Section id="people" name="Working with people" note="Soft skills, with the moment that shows each one.">
+      <Recommendation full />
+
+      <Section name="What I do">
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((c) => (
+            <div key={c.title} className="border-t border-ink pt-3">
+              <h3 className="t3">{c.title}</h3>
+              <p className="muted mt-2">{c.text}</p>
+              <p className="mt-2 text-sm">
+                <Link href={c.proof.href} className="lnk">
+                  {c.proof.label}
+                </Link>
+              </p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="people" name="Working with people">
         <PeopleSkills />
       </Section>
 
@@ -135,7 +154,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="numbers" name="How I measure" note="Where the numbers on this site come from.">
+      <Section id="numbers" name="How I measure">
         <div className="rows border-t border-ink">
           {numbers.map(([value, what, how]) => (
             <div key={what} className="grid gap-1 py-3 md:grid-cols-[190px_220px_1fr] md:items-baseline md:gap-5">

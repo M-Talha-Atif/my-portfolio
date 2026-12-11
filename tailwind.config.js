@@ -28,6 +28,10 @@ module.exports = {
         rule: 'var(--rule)',
         rule2: 'var(--rule2)',
       },
+      // Without this Tailwind adds its stock blue as the default ring colour. Matches --accent.
+      ringColor: {
+        DEFAULT: '#1d6b4f',
+      },
       borderRadius: {
         base: '2px',
       },

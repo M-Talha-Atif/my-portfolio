@@ -61,14 +61,14 @@ export function ResultRow({ result }: { result: Result }) {
 export function DecisionCard({ decision }: { decision: Decision }) {
   return (
     <Link href={`/decisions/${decision.id.toLowerCase()}`} className="card flex flex-col gap-3">
-      <span className="flex items-center justify-between gap-3">
-        <span className="dr-id">{decision.id}</span>
-        <span className="meta">{getCaseStudy(decision.work)?.name}</span>
-      </span>
       <span className="t3">{decision.title}</span>
       <span className="text-sm leading-snug text-ink2">
-        <span className="meta block">What it cost</span>
+        <span className="meta block">The trade-off</span>
         {decision.tradeoff}
+      </span>
+      <span className="mt-auto flex items-center justify-between gap-3">
+        <span className="dr-id">{decision.id}</span>
+        <span className="meta">{getCaseStudy(decision.work)?.name}</span>
       </span>
     </Link>
   )

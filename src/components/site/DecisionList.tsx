@@ -30,7 +30,7 @@ export default function DecisionList({ rows, themes }: { rows: DecisionRowData[]
         <span className="meta">ID</span>
         <span className="meta">Decision</span>
         <span className="meta">System</span>
-        <span className="meta">What it cost</span>
+        <span className="meta">The trade-off</span>
       </div>
       <div className="rows mt-4 md:mt-0">
         {shown.map((r) => (

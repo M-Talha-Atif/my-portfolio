@@ -84,8 +84,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </nav>
 
         <div>
-          <p className="meta">Case study</p>
-          <h1 className="t1 mt-3">{study.title}</h1>
+          <h1 className="t1">{study.title}</h1>
           <p className="dek mt-5 max-w-2xl">{study.summary}</p>
           <p className="mt-5 flex flex-wrap gap-5">
             {study.links.map((l) => (
@@ -195,7 +194,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </Section>
 
       {records.length > 0 && (
-        <Section id="decisions" name="Decisions" note="Why it was built this way, and what it cost.">
+        <Section id="decisions" name="Decisions" note="Why it was built this way, and the trade-offs.">
           <div className="grid gap-4 md:grid-cols-2">
             {records.map((d) => (
               <DecisionCard key={d.id} decision={d} />

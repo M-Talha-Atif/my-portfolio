@@ -5,24 +5,6 @@ import { OpenSourceContribution } from './types'
 // /open-source listing page.
 export const openSourceContributions: OpenSourceContribution[] = [
   {
-    slug: 'checkstyle-18807',
-    repo: 'Apache Checkstyle',
-    repoUrl: 'https://github.com/checkstyle/checkstyle',
-    prNumber: '#18807',
-    prUrl: 'https://github.com/checkstyle/checkstyle/pull/18807',
-    title: 'Documentation contribution',
-    summary:
-      'Documentation contribution to a Java static analysis tool used by thousands of production projects.',
-    impact:
-      "Updated documentation in a widely used Java tool, following the project’s own review rules.",
-    technologies: ['Java', 'Documentation', 'Open Source Governance'],
-    category: 'Documentation',
-    linesAdded: 32,
-    linesRemoved: 1,
-    merged: true,
-    featured: true,
-  },
-  {
     slug: 'opensre-3702',
     repo: 'OpenSRE (Tracer Cloud)',
     repoUrl: 'https://github.com/Tracer-Cloud/opensre',
@@ -194,6 +176,24 @@ export const openSourceContributions: OpenSourceContribution[] = [
     linesRemoved: 2,
     merged: true,
     featured: false,
+  },
+  {
+    slug: 'checkstyle-18807',
+    repo: 'Apache Checkstyle',
+    repoUrl: 'https://github.com/checkstyle/checkstyle',
+    prNumber: '#18807',
+    prUrl: 'https://github.com/checkstyle/checkstyle/pull/18807',
+    title: 'Documentation contribution',
+    summary:
+      'Documentation contribution to a Java static analysis tool used by thousands of production projects.',
+    impact:
+      "Updated documentation in a widely used Java tool, following the project’s own review rules.",
+    technologies: ['Java', 'Documentation', 'Open Source Governance'],
+    category: 'Documentation',
+    linesAdded: 32,
+    linesRemoved: 1,
+    merged: true,
+    featured: true,
   },
 ]
 

@@ -105,7 +105,7 @@ export default async function DecisionPage({ params }: Props) {
             <p className="call text-[1.05rem] leading-relaxed">{d.decision}</p>
           </Block>
 
-          <Block title="What it cost">
+          <Block title="The trade-off">
             <p className="call call-amber text-[1.05rem] leading-relaxed">{d.tradeoff}</p>
           </Block>
 

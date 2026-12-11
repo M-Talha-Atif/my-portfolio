@@ -39,7 +39,7 @@ export const moodly: CaseStudy = {
     },
     {
       title: 'The phone and the model did not agree',
-      text: 'The app recorded .m4a audio and the model expected .wav. I built the two separately and joined them late. Now I test the whole path early.',
+      text: 'The app recorded .m4a audio and the model expected .wav. It taught me to test the whole path across both services early.',
     },
   ],
   lessons: [

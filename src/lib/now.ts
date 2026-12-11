@@ -14,14 +14,14 @@ export const nowItems = [
   {
     kind: 'Studying',
     title: 'AI engineering',
-    text: 'Taking an AI engineering interview course on Edorax. The current lesson is on prompts and structured outputs.',
+    text: 'Going deeper into AI engineering on Edorax, currently prompts and structured outputs.',
     link: 'See the course',
     href: 'https://www.edorax.com/courses/ai-engineering-interview/2-4-prompts-and-structured-outputs',
   },
   {
     kind: 'Practising',
     title: 'KodeKloud labs',
-    text: 'Working through hands on labs on KodeKloud.',
+    text: 'Keeping my skills sharp with hands on labs.',
     link: 'About KodeKloud',
     href: 'https://kodekloud.com/',
   },

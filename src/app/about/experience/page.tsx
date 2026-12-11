@@ -23,7 +23,7 @@ export default function ExperiencePage() {
         }
         title="Experience"
       >
-        <p className="dek mt-3">3+ years, since September 2023. Four jobs, all remote.</p>
+        <p className="dek mt-3">Four roles with remote teams since September 2023.</p>
         <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer" className="btn btn-p mt-5">
           Download résumé (PDF)
         </a>

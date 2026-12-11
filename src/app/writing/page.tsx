@@ -42,13 +42,10 @@ export default function WritingPage() {
         <div className="meta">Latest</div>
         <Link href={`/writing/${latest.slug}`} className="group grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-10">
           <span>
-            <span className="meta block" style={{ color: 'var(--signal)' }}>
-              {topicName(latest.category)}
-            </span>
-            <span className="t2 mt-2 block group-hover:underline">{latest.title}</span>
+            <span className="t2 block group-hover:underline">{latest.title}</span>
             <span className="dek mt-3 block">{latest.description}</span>
             <span className="meta mt-3 block">
-              {formatDate(latest.date)}, {latest.readingMinutes} min read
+              {topicName(latest.category)}, {formatDate(latest.date)}, {latest.readingMinutes} min read
             </span>
           </span>
           <span className="shot block self-start">
