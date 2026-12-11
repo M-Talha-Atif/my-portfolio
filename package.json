@@ -15,7 +15,7 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
-    "framer-motion": "^11.3.30",
+    "framer-motion": "^14.4.0",
     "lucide-react": "^0.548.0",
     "mermaid": "^11.14.0",
     "next": "16.4.6",
@@ -36,7 +36,7 @@
     "eslint-config-next": "16.4.6",
     "husky": "^9.1.7",
     "postcss": "^8.5.33",
-    "typescript": "^5"
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@10.34.5",
   "pnpm": {
