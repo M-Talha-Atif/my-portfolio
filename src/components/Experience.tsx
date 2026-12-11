@@ -9,7 +9,7 @@ export default function Experience() {
       company: "myStaffhub",
       logo: "/companyLogos/mystaffhub.png",
       location: "South Africa (Remote)",
-      period: "June 2026 - Present",
+      period: "June 2026 - December 2026",
       desc: [
         "Developed a comprehensive API for HR and payroll management as the founding engineer.",
         "Designed a sophisticated permission-based access-control system to strengthen security across numerous endpoints.",
