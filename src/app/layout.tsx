@@ -16,7 +16,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variabl
 
 const TITLE = 'Talha Atif, Senior Full Stack Software Engineer'
 const DESCRIPTION =
-  'Senior full stack software engineer. I turn business needs into reliable products across web, mobile, backend, AI agents and infrastructure.'
+  'Senior full stack software engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

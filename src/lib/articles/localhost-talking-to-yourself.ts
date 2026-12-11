@@ -32,7 +32,7 @@ export const localhostTalkingToYourself: Article = {
         `**DNS Resolution:** Your browser doesn’t understand \`google.com\` directly. It first reaches out to the Domain Name System (DNS), which acts like a phonebook for the internet, translating domain names into IP addresses. Google’s IP address is then returned to your browser.`,
         `**Connecting to the Server:** Now that your browser knows the IP address, it sends a request to Google’s servers.`,
         `**Receiving a Response:** Google’s server processes your request and sends back the webpage data.`,
-        `**Displaying the Page:** Your browser paints the digital canvas with lightning speed, revealing the iconic Google homepage in all its sleek glory — the gateway to a world of information now at your fingertips`,
+        `**Displaying the Page:** Your browser reads the response and draws the Google homepage.`,
       ],
     },
     {
@@ -108,7 +108,7 @@ python -m http.server 8000`,
     },
     {
       type: 'p',
-      text: `To prove that \`localhost\` is lightning fast, try running this command in your terminal:`,
+      text: `To see how fast \`localhost\` is, run this command in your terminal:`,
     },
     { type: 'code', lang: 'bash', code: `ping localhost` },
     { type: 'p', text: `You’ll see that the response time is practically zero milliseconds!` },

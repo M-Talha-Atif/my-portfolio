@@ -44,7 +44,7 @@ export const govhub: CaseStudy = {
   ],
   lessons: [
     'If a rule changes more often than the code, keep the rule in data and the ability in code.',
-    'A route check is not enough. Most leaks happen in which data comes back.',
+    'A route check is not enough. The query also has to limit which rows come back.',
     'Design for the input you will really get, where some rows will be bad.',
   ],
   stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Next.js', 'Cloudflare R2', 'Docker', 'GitHub Actions'],

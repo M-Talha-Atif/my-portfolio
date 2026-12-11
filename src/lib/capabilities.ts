@@ -2,29 +2,19 @@
 
 export const capabilities = [
   {
-    title: 'Understand the business',
-    text: 'I join client and founder meetings, ask what really matters, and turn it into a clear plan the team can build.',
-    proof: { label: 'How I work', href: '/about#how' },
+    title: 'At work',
+    text: 'Java, Spring Boot, Kafka, gRPC, PostgreSQL, OpenSearch, Node.js, NestJS, Prisma, Redis, Next.js, React, TypeScript, Android, Firebase, Docker, GitHub Actions, AWS and Fly.io.',
+    proof: { label: 'Experience', href: '/about/experience' },
   },
   {
-    title: 'Frontend and mobile',
-    text: 'Next.js, React, TypeScript, React Native and Android. I built the whole dashboard of an enterprise product.',
-    proof: { label: 'Intimec', href: '/work/intimec' },
+    title: 'In my own projects',
+    text: 'React Native, Expo, Kotlin, Jetpack Compose, Python, FastAPI, Flask, RabbitMQ, MongoDB, Gemini, Hugging Face models and YOLO.',
+    proof: { label: 'Moodly and Memingo', href: '/work' },
   },
   {
-    title: 'Backend and data',
-    text: 'Java and Spring Boot, Node.js and NestJS, Python and FastAPI, with Kafka, gRPC, PostgreSQL and Redis.',
-    proof: { label: 'Decision records', href: '/decisions' },
-  },
-  {
-    title: 'AI and agents',
-    text: 'AI features inside real products and agent workflows that keep going when a step fails. LangChain, LangGraph, CrewAI and RAG.',
-    proof: { label: 'My AI work', href: '/#ai' },
-  },
-  {
-    title: 'Infrastructure',
-    text: 'Docker, CI/CD, AWS and Fly.io. I move live systems without users noticing.',
-    proof: { label: 'DR-007', href: '/decisions/dr-007' },
+    title: 'Studying',
+    text: 'LangChain, LangGraph, CrewAI and retrieval for AI agents. Kubernetes. I have used these only in practice projects.',
+    proof: { label: 'What I am doing now', href: '/#now' },
   },
 ]
 
@@ -32,7 +22,7 @@ export const aiWork = [
   {
     name: 'Moodly',
     title: 'Reads your mood from a face or a voice',
-    text: 'A Python service runs the models, the app gets the mood and suggestions in one reply, and it falls back safely if the AI is down.',
+    text: 'A Python service runs pre-trained models. The app gets the mood and suggestions in one reply, and uses the mood the person picked if the AI is down.',
     href: '/work/moodly',
   },
   {
@@ -43,8 +33,8 @@ export const aiWork = [
   },
   {
     name: 'OpenSRE (open source)',
-    title: 'Makes an AI agent harder to break',
-    text: 'Gave the agent one safe place to catch failures, so a broken evidence step never ends its turn. 10 merged pull requests in this agent platform.',
+    title: 'Error handling in an AI agent',
+    text: 'Moved scattered error handling in the agent’s evidence step into one place, keeping the rule that a failure there never ends the turn. One of my 10 merged pull requests in this project.',
     href: '/about/open-source',
   },
   {
@@ -55,4 +45,4 @@ export const aiWork = [
   },
 ]
 
-export const aiTools = ['Gemini', 'OpenAI SDK', 'LangChain', 'LangGraph', 'CrewAI', 'RAG', 'Embeddings', 'Hugging Face', 'DeepFace', 'FastAPI']
+export const aiTools = ['Gemini', 'Hugging Face', 'DeepFace', 'YOLO', 'FastAPI']

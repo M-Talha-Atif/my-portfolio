@@ -46,7 +46,7 @@ export const impact = [
   {
     name: 'Moodly',
     tag: 'Side project',
-    before: 'Hosts filled in about twenty boxes to list an activity, and many gave up.',
+    before: 'Listing an activity meant filling in about twenty boxes.',
     after: 'Hosts talk, AI fills the form, and they check and save.',
     href: '/work/moodly',
   },
@@ -54,34 +54,29 @@ export const impact = [
 
 export const peopleSkills = [
   {
-    title: 'I explain choices in plain words',
+    title: 'Explaining trade-offs',
     proof: 'Talked product trade-offs directly with the CEO at Intimec.',
     href: '/work/intimec',
   },
   {
-    title: 'I get requirements first hand',
+    title: 'Requirements first hand',
     proof: 'Sat in client meetings myself at HannSoft to understand what they needed.',
     href: '/about',
   },
   {
-    title: 'I give options, then we decide',
+    title: 'Options before decisions',
     proof: 'For the move off AWS I laid out the choices, and the client picked Fly.io.',
     href: '/decisions/dr-007',
   },
   {
-    title: 'I ship small and listen',
+    title: 'Small releases',
     proof: 'Released in small weekly steps at Intimec, so feedback came early.',
     href: '/work/intimec',
   },
   {
-    title: 'I write things down',
+    title: 'Writing things down',
     proof: 'Setup guides for a codebase that had none, decision records and plain English articles.',
     href: '/decisions',
-  },
-  {
-    title: 'I work well inside other teams',
-    proof: 'Merged pull requests in open source projects, reviewed by their maintainers.',
-    href: '/about/open-source',
   },
 ]
 

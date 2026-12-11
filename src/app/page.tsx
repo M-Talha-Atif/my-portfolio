@@ -18,7 +18,7 @@ import { caseStudies } from '@/lib/work'
 export const metadata: Metadata = pageMeta({
   title: 'Talha Atif, Senior Full Stack Software Engineer',
   description:
-    'Senior full stack software engineer. I turn business needs into reliable products across web, mobile, backend, AI agents and infrastructure.',
+    'Senior full stack software engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.',
   path: '',
 })
 
@@ -43,7 +43,7 @@ export default function Home() {
         </div>
 
         <div className="max-w-4xl">
-          <h1 className="disp">At Intimec I built the access portal and its dashboard. In Moodly I built AI that reads your mood.</h1>
+          <h1 className="disp">I’m Talha. Lately I have built access, approval and HR software, from the database to the screen.</h1>
           <ul aria-label="Biggest results" className="mt-8 grid border-y-2 border-ink sm:grid-cols-3 sm:divide-x sm:divide-rule2">
             {HEADLINE.map((p) => (
               <li key={p.value} className="border-b border-rule2 last:border-b-0 sm:border-b-0">
@@ -65,9 +65,8 @@ export default function Home() {
             </Link>
           </p>
           <p className="dek mt-6 max-w-2xl">
-            I am a senior full stack software engineer. I learn what the client and the business really need. Then I design and ship
-            web apps, mobile apps, APIs, AI agents and the infrastructure they run on. I have worked remotely with companies and
-            clients across five continents.
+            I started with Android apps for clients and built Moodly on my own. My recent work is mostly Spring Boot and NestJS
+            services with the Next.js screens on top. I have worked remotely with teams and clients on five continents.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/work" className="btn btn-p">
@@ -117,7 +116,7 @@ export default function Home() {
         <MoreLink href="/work">All work</MoreLink>
       </Section>
 
-      <Section name="Business impact">
+      <Section name="Before and after">
         <Impact />
       </Section>
 
@@ -131,7 +130,7 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        <ul aria-label="AI tools I work with" className="mt-5 flex flex-wrap gap-2">
+        <ul aria-label="AI tools used in my projects" className="mt-5 flex flex-wrap gap-2">
           {aiTools.map((t) => (
             <li key={t} className="ev">
               {t}

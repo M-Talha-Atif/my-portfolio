@@ -19,13 +19,13 @@ export const redisSingleThreaded: Article = {
     },
     {
       type: 'p',
-      text: `How does a single-threaded system talk to thousands of clients simultaneously without blocking? The answer lies in a sophisticated architecture built on event loops, I/O multiplexing, and a clever evolution from Redis 1 through Redis 7. Let’s break it all down from the ground up.`,
+      text: `How does a single-threaded system talk to thousands of clients simultaneously without blocking? The answer is an event loop built on I/O multiplexing, which changed a little between Redis 1 and Redis 7. This article goes through it from the ground up.`,
     },
 
     { type: 'h2', text: 'What is Redis and Why Do We Use It?' },
     {
       type: 'p',
-      text: `Before diving into internals, let’s establish the basics. Redis (Remote Dictionary Server) is an in-memory data store that acts as a database, cache, and message broker. Think of it as a lightning-fast key-value store that lives entirely in RAM.`,
+      text: `Before diving into internals, let’s establish the basics. Redis (Remote Dictionary Server) is an in-memory data store that acts as a database, cache, and message broker. Think of it as a key-value store that lives entirely in RAM.`,
     },
     { type: 'p', text: `Why teams choose Redis:` },
     {
@@ -39,7 +39,7 @@ export const redisSingleThreaded: Article = {
     },
     {
       type: 'p',
-      text: `The real magic happens when you understand how Redis achieves this performance. It’s not just about RAM, it’s about how Redis fundamentally handles network I/O and client connections.`,
+      text: `RAM is only part of it. The rest comes from how Redis handles network I/O and client connections.`,
     },
 
     { type: 'h2', text: 'The Core Mystery: One Thread, Thousands of Clients' },
@@ -176,7 +176,7 @@ export const redisSingleThreaded: Article = {
     { type: 'h2', text: 'Blocking vs Non-Blocking I/O: The Critical Difference' },
     {
       type: 'p',
-      text: `Understanding the difference between blocking and non-blocking I/O is crucial to grasping Redis’s architecture.`,
+      text: `Understanding the difference between blocking and non-blocking I/O explains most of Redis’s design.`,
     },
     {
       type: 'p',
@@ -186,7 +186,7 @@ export const redisSingleThreaded: Article = {
       type: 'p',
       text: `**Non-blocking I/O** says: “If there’s no data available, return immediately and tell me.” This alone would waste CPU cycles checking empty sockets repeatedly.`,
     },
-    { type: 'p', text: `The magic happens when you combine non-blocking I/O with epoll:` },
+    { type: 'p', text: `The speed comes from combining non-blocking I/O with epoll:` },
     {
       type: 'ol',
       items: [
@@ -208,10 +208,10 @@ export const redisSingleThreaded: Article = {
     },
     {
       type: 'p',
-      text: `When partial data arrives (say a command split across multiple TCP packets), non-blocking I/O handles it gracefully. Redis reads whatever is available, stores it in a client input buffer, and waits for the next epoll event to complete the command. This ensures robustness without blocking.`,
+      text: `When partial data arrives (say a command split across multiple TCP packets), non-blocking I/O handles it gracefully. Redis reads whatever is available, stores it in a client input buffer, and waits for the next epoll event to complete the command. Nothing blocks while it waits.`,
     },
 
-    { type: 'h2', text: 'Reading from Sockets: The Complete Journey' },
+    { type: 'h2', text: 'Reading from Sockets' },
     {
       type: 'p',
       text: `Let’s trace exactly how Redis reads data from a socket. This is where theory meets practice.`,
@@ -272,7 +272,7 @@ export const redisSingleThreaded: Article = {
     },
     {
       type: 'p',
-      text: `This entire journey happens without Redis ever waiting or blocking. The event-driven architecture ensures that Redis only processes sockets that are actually ready.`,
+      text: `All of this happens without Redis ever waiting or blocking. The event-driven architecture ensures that Redis only processes sockets that are actually ready.`,
     },
 
     { type: 'h2', text: 'Writing Responses: Handling Slow Clients' },
@@ -341,7 +341,7 @@ export const redisSingleThreaded: Article = {
       text: `**Large response handling:** A single client requesting a massive dataset could pause the entire Redis instance while the main thread wrote megabytes to the socket.`,
     },
 
-    { type: 'h2', text: 'Redis 6: The Threading Revolution' },
+    { type: 'h2', text: 'Redis 6 and I/O threads' },
     {
       type: 'p',
       text: `Redis 6 introduced a carefully designed change: I/O threading. This is widely misunderstood, so let’s be precise about what changed and what didn’t.`,
@@ -429,7 +429,7 @@ export const redisSingleThreaded: Article = {
     { type: 'h2', text: 'Bringing It All Together' },
     {
       type: 'p',
-      text: `Redis’s performance isn’t magic, it’s the result of carefully chosen architectural decisions:`,
+      text: `Redis is fast because of a few design choices:`,
     },
     {
       type: 'ol',

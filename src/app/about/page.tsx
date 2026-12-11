@@ -20,27 +20,26 @@ export const metadata: Metadata = pageMeta({
 
 const principles = [
   {
-    title: 'Plan for failure',
-    text: 'Messages that wait when a service is down, work that is done in small pieces, and a way back during moves.',
+    title: 'Decide what happens when it fails',
+    text: 'At Intimec an approval waits in Kafka if a service is down. An identity lookup that cannot be answered returns an error instead of a guess. During the Fly.io move, AWS stayed up until the new setup held.',
     links: [
       ['DR-001', '/decisions/dr-001'],
+      ['DR-008', '/decisions/dr-008'],
       ['DR-007', '/decisions/dr-007'],
     ],
   },
   {
-    title: 'Measure before and after',
-    text: 'A number is only worth something if you know how it was measured.',
+    title: 'Say how a number was measured',
+    text: 'The feed figure is an average over about 50 requests, before and after. Where something is only a design target, the page says so.',
     links: [['How I measure', '#numbers']],
   },
   {
-    title: 'Be the user first',
-    text: 'Find the real pain, then bring the technology.',
-    links: [['Moodly', '/work/moodly']],
-  },
-  {
-    title: 'Make it easier for the next person',
-    text: 'Clear boundaries, shared components, setup notes and tests that guard the rules.',
-    links: [['Intimec', '/work/intimec']],
+    title: 'Keep rules that change out of the code',
+    text: 'In GovHub, approval chains are data, so HR changes them without a release. A test fails the build if a route has no permission check.',
+    links: [
+      ['DR-010', '/decisions/dr-010'],
+      ['DR-011', '/decisions/dr-011'],
+    ],
   },
 ]
 
@@ -80,27 +79,24 @@ export default function AboutPage() {
           <h1 className="t1">I&rsquo;m Talha, a senior full stack software engineer.</h1>
           <div className="read mt-6">
             <p>
-              I take a business problem all the way to a running product. I listen to clients and founders, work out what really
-              matters, and build it across the frontend, the backend, AI and the infrastructure.
-            </p>
-            <p>
               I started with Android at HannSoft, building apps for clients in different countries. I joined the client
-              meetings myself to understand what they needed. That is where I learned to build
-              things that real people depend on.
+              meetings myself to understand what they needed. That is where I learned to build things that real people depend on.
             </p>
             <p>
-              Then I built <Link href="/work/moodly" className="lnk">Moodly</Link> on my own. It taught me how services talk through
-              queues, and that a better experience often means fewer clicks, not more screens.
+              Then I built <Link href="/work/moodly" className="lnk">Moodly</Link> on my own. Building it taught me how services talk through
+              queues. It also showed me that fewer taps often help more than another screen.
             </p>
             <p>
-              At <Link href="/work/intimec" className="lnk">Intimec</Link> the hard part was a complicated approval process with many
-              people, steps and items. I broke it into services that talk through events and used gRPC to make them faster. After that I
-              worked on <Link href="/work/govhub" className="lnk">GovHub</Link>, HR software for a South African municipality.
+              At Digital Upgraders I worked on <Link href="/work/cunocovo" className="lnk">Cunocovo</Link>, a live social app. I made its
+              feed faster and moved it off AWS.
+            </p>
+            <p>
+              At <Link href="/work/intimec" className="lnk">Intimec</Link> I built the Access Portal, where one request can involve many
+              people, steps and items. I connected it to the approval service with Kafka events and moved the calls between Auth, Identity
+              and the portal to gRPC. After that I worked on <Link href="/work/govhub" className="lnk">GovHub</Link>, HR software for a
+              South African municipality, mostly on the API.
             </p>
           </div>
-          <p className="t2 mt-4" style={{ fontStyle: 'italic' }}>
-            &ldquo;If you build a feature in a vacuum, you end up in a vacuum too.&rdquo;
-          </p>
         </div>
 
         <aside className="lg:col-start-2 xl:col-start-3">
@@ -112,7 +108,7 @@ export default function AboutPage() {
 
       <Recommendation full />
 
-      <Section name="What I do">
+      <Section name="What I use">
         <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c) => (
             <div key={c.title} className="border-t border-ink pt-3">

@@ -4,13 +4,13 @@ export const silentDesignDecisionsMobileUx: Article = {
   slug: 'silent-design-decisions-mobile-ux',
   title: 'The Silent Design Decisions That Make Users Feel Understood: A Mobile UX Guide',
   description:
-    '73% of users abandon apps within the first week, not because of bugs but because the app “just doesn’t feel right.” These are the UX decisions that made Moodly feel like it gets you.',
+    'The colour, spacing, type and feedback choices I made while building Moodly, and the reason behind each one.',
   category: 'Design',
   tags: ['Design Thinking', 'UI UX Design', 'User Experience', 'UX Design', 'Product Design'],
   date: '2025-11-29',
-  source: 'Originally published on Medium. Based on building Moodly, an AI-powered mood-based experience platform.',
+  source: 'Originally published on Medium. Based on building Moodly, a side project that suggests activities from your mood.',
   ogLines: ['The Silent Design Decisions', 'That Make Users Feel Understood'],
-  ogDescription: 'The color, spacing and feedback decisions that made Moodly feel like it understands people.',
+  ogDescription: 'The colour, spacing and feedback choices made while building Moodly.',
   ogPhones: [
     '/moodlyProject/mobileImages/IMG-20251123-WA0029.jpg',
     '/moodlyProject/mobileImages/IMG-20251123-WA0032.jpg',
@@ -19,23 +19,10 @@ export const silentDesignDecisionsMobileUx: Article = {
   blocks: [
     {
       type: 'p',
-      text: `73% of users abandon apps within the first week. Not because of bugs. Because the app “just doesn’t feel right.”`,
-    },
-    {
-      type: 'p',
-      text: `I spent 2 months building Moodly, an AI-powered platform that matches users with experiences based on their emotional state. The AI worked flawlessly. The features were complete. But early testers said something unexpected:`,
-    },
-    { type: 'p', text: `“This doesn’t feel like an app. It feels like it gets me.”` },
-    {
-      type: 'p',
-      text: `That’s when I realized: the most impactful UX decisions weren’t the ones users noticed. They were the ones users felt.`,
-    },
-    {
-      type: 'p',
-      text: `If you’re building a mobile product in any category, here are the universal principles that transformed strangers into advocates, not just users.`,
+      text: `I built Moodly, an app that suggests activities based on how you feel. While building it I made a number of small design choices about colour, spacing, type and feedback. This article goes through the ones I would make again.`,
     },
 
-    { type: 'h2', text: 'Your Color Palette Is Emotional Architecture' },
+    { type: 'h2', text: 'Colour sets the mood before anyone reads a word' },
     { type: 'p', text: `**The mistake:** Choosing colors because they “look good.”` },
     {
       type: 'p',
@@ -55,7 +42,6 @@ export const silentDesignDecisionsMobileUx: Article = {
       items: [
         `Warm whites reduce eye strain and feel inviting (think browsing travel experiences, not filling tax forms)`,
         `Near-black (\`#030303\` vs \`#000000\`) softens contrast without sacrificing readability`,
-        `This 3% warmth shift increased perceived “approachability” in user testing`,
       ],
     },
     { type: 'p', text: `**Your takeaway:**` },
@@ -106,7 +92,7 @@ export const silentDesignDecisionsMobileUx: Article = {
     },
     {
       type: 'p',
-      text: `**Real impact:** After switching from colorful, simultaneously-displayed options to this clean, sequential flow, completion rates jumped 52%. The sticky submit button reduced scrolling frustration by 34%.`,
+      text: `**Result:** The screen is calmer and each step asks for one thing. I did not measure completion rates for this change.`,
     },
     {
       type: 'p',
@@ -133,7 +119,7 @@ export const silentDesignDecisionsMobileUx: Article = {
       items: [
         `Consistency = predictability (users subconsciously learn your hierarchy)`,
         `16px minimum ensures readability without zooming (critical for mobile)`,
-        `Font weight does 80% of hierarchy work (Nunito Regular vs Bold creates clear distinction without size changes)`,
+        `Font weight carries most of the hierarchy (Nunito Regular against Bold is a clear difference without changing size)`,
       ],
     },
     { type: 'p', text: `**Your action plan:**` },
@@ -194,7 +180,6 @@ export const silentDesignDecisionsMobileUx: Article = {
       type: 'ul',
       items: [
         `**Cognitive load:** Users process one decision at a time`,
-        `**Completion rates:** 73% vs 34% for multi-field forms`,
         `**Perceived effort:** “8 easy steps” feels lighter than “complete profile”`,
       ],
     },
@@ -258,7 +243,7 @@ Screen 8: Building your profile... (progress animation)`,
     },
     {
       type: 'p',
-      text: `**The ROI:** Accessible apps have 34% higher task completion rates across all user segments.`,
+      text: `Accessibility work also helps people who are not disabled, for example anyone using the app one handed or in bright light.`,
     },
 
     { type: 'h2', text: 'Empty States Are Onboarding Opportunities' },
@@ -281,7 +266,7 @@ Screen 8: Building your profile... (progress animation)`,
     },
     {
       type: 'p',
-      text: `**Real impact:** After redesigning Moodly’s empty booking state, first-booking conversion improved 42%.`,
+      text: `**Result:** The empty state now tells a new user what to do next. I did not measure conversion for this change.`,
     },
 
     { type: 'h2', text: 'Feedback Isn’t Annoying, Silence Is' },
