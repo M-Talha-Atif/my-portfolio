@@ -1,35 +1,24 @@
 'use client'
-import { Sun, Moon } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import posthog from 'posthog-js'
 import { useTheme } from './ThemeProvider'
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
-  const isDark = theme === 'dark'
-
-  const handleToggle = () => {
-    toggleTheme()
-    posthog.capture('theme_toggled', { theme: isDark ? 'light' : 'dark' })
-  }
+  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
 
   return (
     <button
       type="button"
-      onClick={handleToggle}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      data-tooltip={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="tooltip relative w-9 h-9 rounded-lg border border-[var(--color-nav-border)] bg-[var(--color-surface)] flex items-center justify-center overflow-hidden hover:border-[var(--color-accent-solid)]/50 transition-colors"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        toggleTheme()
+        posthog.capture('theme_toggled', { theme: theme === 'dark' ? 'light' : 'dark' })
+      }}
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-base border border-rule2 bg-sheet text-ink hover:border-ink"
     >
-      <Sun
-        className={`absolute w-4 h-4 text-[var(--color-accent-solid)] transition-all duration-300 ${
-          isDark ? 'opacity-0 -rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100'
-        }`}
-      />
-      <Moon
-        className={`absolute w-4 h-4 text-[var(--color-accent-solid)] transition-all duration-300 ${
-          isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 rotate-90 scale-50'
-        }`}
-      />
+      {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
     </button>
   )
 }

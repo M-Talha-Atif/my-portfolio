@@ -2,16 +2,22 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { articles, getArticle, getArticleMeta, relatedArticles, adjacentArticles } from '@/lib/articles'
-import { formatDate } from '@/lib/articles/format'
 import ArticleBody, { slugify } from '@/components/articles/ArticleBody'
-import ArticleCard from '@/components/articles/ArticleCard'
 import ReadingProgress from '@/components/articles/ReadingProgress'
+import Toc from '@/components/articles/Toc'
 import Footer from '@/components/Footer'
-import { SITE_URL, SITE_NAME, SOCIAL_LINKS } from '@/lib/seo'
+import SummarizeWithAI from '@/components/articles/SummarizeWithAI'
+import { adjacentArticles, articles, getArticle, getArticleMeta, relatedArticles } from '@/lib/articles'
+import { formatDate } from '@/lib/articles/format'
+import { articleSource, topicFor, topicName } from '@/lib/writing'
+import JsonLd from '@/components/site/JsonLd'
+import { breadcrumbs, clip, FEED_URL, PERSON_ID, SITE_NAME, SITE_URL } from '@/lib/seo'
+import { PHOTO_PATH } from '@/lib/site'
+import { getCaseStudy } from '@/lib/work'
 
 type Props = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }))
@@ -28,23 +34,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : { url: `/writing/${article.slug}/og`, width: 1200, height: 630, alt: article.title }
 
   return {
-    title: `${article.title} | ${SITE_NAME}`,
-    description: article.description,
+    title: `${article.title}, by ${SITE_NAME}`,
+    description: clip(article.description),
     keywords: article.tags,
     authors: [{ name: SITE_NAME, url: SITE_URL }],
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { 'application/rss+xml': FEED_URL } },
     openGraph: {
       type: 'article',
       url,
       siteName: SITE_NAME,
-      title: article.title,
-      description: article.description,
+      title: `${article.title}, by ${SITE_NAME}`,
+      description: clip(article.description),
       publishedTime: article.date,
       authors: [SITE_NAME],
       tags: article.tags,
       images: [image],
     },
-    twitter: { card: 'summary_large_image', title: article.title, description: article.description, images: [image.url] },
+    twitter: { card: 'summary_large_image', title: `${article.title}, by ${SITE_NAME}`, description: clip(article.description), images: [image.url] },
   }
 }
 
@@ -57,6 +63,9 @@ export default async function ArticlePage({ params }: Props) {
   const toc = article.blocks.filter((b) => b.type === 'h2').map((b) => ({ id: slugify(b.text), text: b.text }))
   const related = relatedArticles(slug, 2)
   const { newer, older } = adjacentArticles(slug)
+  const topic = topicFor(article.category)
+  const sourceSlug = articleSource[slug]
+  const source = sourceSlug ? getCaseStudy(sourceSlug) : undefined
   const url = `${SITE_URL}/writing/${article.slug}`
 
   const jsonLd = {
@@ -69,38 +78,43 @@ export default async function ArticlePage({ params }: Props) {
     keywords: article.tags.join(', '),
     mainEntityOfPage: url,
     image: article.cover ? `${SITE_URL}${article.cover}` : `${SITE_URL}/writing/${article.slug}/og`,
-    author: { '@type': 'Person', name: SITE_NAME, url: SITE_URL, sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin] },
+    author: { '@type': 'Person', '@id': PERSON_ID, name: 'Muhammad Talha Atif', url: SITE_URL },
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-28">
-      <script
-        type="application/ld+json"
-        // Static data we author ourselves; "<" is escaped so it cannot close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+    <main id="main" className="wrap">
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbs([['Writing', '/writing'], [article.title, `/writing/${article.slug}`]])} />
 
-      <Link href="/writing" className="mb-8 inline-flex items-center gap-2 text-sm text-subtext transition hover:text-[var(--color-accent-solid)]">
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All writing
-      </Link>
+      <nav aria-label="Breadcrumb" className="meta pt-8">
+        <Link href="/writing">Writing</Link> / {topic ? <Link href={`/writing/topic/${topic.slug}`}>{topic.name}</Link> : article.category}
+      </nav>
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-between lg:gap-12">
-        <article>
+      <div className="split py-8 xl:grid-cols-[220px_minmax(0,44rem)_minmax(0,1fr)] xl:gap-12">
+        <aside className="hidden lg:block">
+          <nav aria-label="On this page" className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+            <p className="meta mb-2">On this page</p>
+            <Toc items={toc} />
+          </nav>
+        </aside>
+
+        <article className="min-w-0 max-w-[44rem]">
           <header>
-            <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-medium text-[var(--color-accent-solid)]">
-              {article.category}
-            </span>
-            <h1 className="mt-5 text-3xl font-bold leading-tight text-heading md:text-5xl">{article.title}</h1>
-            <p className="mt-5 text-lg leading-8 text-subtext">{article.description}</p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-subtext">
-              <span className="font-medium text-heading">Muhammad Talha Atif</span>
-              <span aria-hidden="true">·</span>
-              <time dateTime={article.date}>{formatDate(article.date)}</time>
-              <span aria-hidden="true">·</span>
-              <span>{meta.readingMinutes} min read</span>
+            <p className="meta" style={{ color: 'var(--signal)' }}>
+              {topicName(article.category)}
+            </p>
+            <h1 className="t1 mt-3">{article.title}</h1>
+            <p className="dek mt-4">{article.description}</p>
+            <div className="mt-6 flex items-center gap-3 border-y border-rule py-3">
+              <Image src={PHOTO_PATH} alt="" width={40} height={40} className="rounded-full object-cover" />
+              <div>
+                <div className="text-sm font-semibold">Muhammad Talha Atif</div>
+                <div className="meta">
+                  <time dateTime={article.date}>{formatDate(article.date)}</time>, {meta.readingMinutes} min read
+                </div>
+              </div>
             </div>
-
+            <SummarizeWithAI url={url} title={article.title} />
             <Image
               src={article.cover ?? `/writing/${article.slug}/og`}
               alt={article.title}
@@ -108,93 +122,74 @@ export default async function ArticlePage({ params }: Props) {
               height={article.cover ? (article.coverHeight ?? 630) : 630}
               priority
               unoptimized={!article.cover}
-              sizes="(min-width: 1024px) 768px, 100vw"
-              className={`mt-8 h-auto w-full rounded-2xl border border-[var(--color-border)] ${
-                article.cover && (article.coverWidth ?? 1200) / (article.coverHeight ?? 630) < 1.3 ? 'mx-auto max-w-md' : ''
-              }`}
+              sizes="(min-width: 1024px) 704px, 100vw"
+              className="mt-6 h-auto w-full border border-rule2"
             />
-
-            <p className="glass mt-8 border-l-4 border-l-[var(--color-accent-solid)] p-4 text-sm leading-6 text-subtext">{article.source}</p>
+            <p className="muted mt-4">{article.source}</p>
           </header>
 
-          <div id="article-body" className="mt-6">
+          {toc.length > 0 && (
+            <details className="card mt-6 lg:hidden">
+              <summary className="cursor-pointer font-semibold">Contents</summary>
+              <div className="mt-3">
+                <Toc items={toc} />
+              </div>
+            </details>
+          )}
+
+          <div id="article-body" className="mt-4">
             <ArticleBody blocks={article.blocks} />
           </div>
           <ReadingProgress targetId="article-body" />
 
-          <footer className="mt-16 border-t border-[var(--color-border)] pt-8">
-            <div className="flex flex-wrap gap-2">
-              {article.tags.map((tag) => (
-                <span key={tag} className="rounded-full border border-[var(--color-border)] px-3 py-1 text-xs text-subtext">
-                  {tag}
-                </span>
+          <footer className="mt-14 border-t border-ink pt-6">
+            <p className="t3">Working on something similar?</p>
+            <p className="muted mt-1">If this problem looks familiar, I would be glad to talk it through.</p>
+            <Link href="/contact?intent=talk" className="btn btn-p btn-s mt-4">
+              Write to me
+            </Link>
+
+            <h2 className="meta mt-10">More articles</h2>
+            <div className="rows mt-2">
+              {related.map((a) => (
+                <Link key={a.slug} href={`/writing/${a.slug}`} className="row-link">
+                  <span className="t3">{a.title}</span>
+                  <span className="meta">
+                    {topicName(a.category)}, {a.readingMinutes} min
+                  </span>
+                </Link>
               ))}
             </div>
-
-            <div className="glass mt-8 p-6">
-              <p className="text-heading font-semibold">Working on something similar?</p>
-              <p className="mt-2 text-sm leading-6 text-subtext">
-                I am open to backend and full stack roles. If this problem looks familiar, I would be glad to talk about it.
-              </p>
-              <Link
-                href="/#contact"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--color-on-accent)] transition hover:opacity-90"
-              >
-                Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {(newer || older) && (
-              <nav aria-label="More articles" className="mt-8 grid gap-4 sm:grid-cols-2">
-                {newer ? (
-                  <Link href={`/writing/${newer.slug}`} className="glass p-4 text-sm transition hover:border-[var(--color-accent-solid)]">
-                    <span className="block text-xs uppercase tracking-widest text-subtext">Newer</span>
-                    <span className="mt-1 block text-heading">{newer.title}</span>
-                  </Link>
-                ) : (
-                  <span />
-                )}
-                {older && (
-                  <Link href={`/writing/${older.slug}`} className="glass p-4 text-sm transition hover:border-[var(--color-accent-solid)] sm:text-right">
-                    <span className="block text-xs uppercase tracking-widest text-subtext">Older</span>
-                    <span className="mt-1 block text-heading">{older.title}</span>
-                  </Link>
-                )}
-              </nav>
-            )}
+            <nav aria-label="Newer and older" className="mt-6 flex justify-between gap-4 text-sm">
+              {newer ? (
+                <Link href={`/writing/${newer.slug}`} className="lnk">
+                  Newer article
+                </Link>
+              ) : (
+                <span />
+              )}
+              {older && (
+                <Link href={`/writing/${older.slug}`} className="lnk">
+                  Older article
+                </Link>
+              )}
+            </nav>
           </footer>
-
-          {related.length > 0 && (
-            <section className="mt-16" aria-label="Related articles">
-              <h2 className="mb-5 text-sm font-semibold uppercase tracking-widest text-subtext">Related</h2>
-              <div className="grid gap-6 sm:grid-cols-2">
-                {related.map((a) => (
-                  <ArticleCard key={a.slug} article={a} />
-                ))}
-              </div>
-            </section>
-          )}
         </article>
 
-        <aside className="hidden lg:block">
-          <nav aria-label="On this page" className="sticky top-28">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-subtext">On this page</p>
-            <ul className="space-y-2 border-l border-[var(--color-border)] text-sm">
-              {toc.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className="-ml-px block border-l border-transparent pl-4 text-subtext transition hover:border-[var(--color-accent-solid)] hover:text-heading">
-                    {item.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <aside aria-label="About this article" className="lg:col-start-2 xl:col-start-3">
+          {source && (
+            <>
+              <p className="meta">This article comes from</p>
+              <Link href={`/work/${source.slug}`} className="lnk mt-2 inline-block">
+                {source.name} case study
+              </Link>
+            </>
+          )}
         </aside>
       </div>
 
-      <div className="mt-20">
-        <Footer />
-      </div>
-    </div>
+      <Footer />
+    </main>
   )
 }

@@ -329,7 +329,7 @@ export default function OutreachTemplate({ data }: { data: OutreachPage }) {
         className="py-8 border-t border-[var(--color-border)]"
       >
         <h2 className="text-xl font-semibold mb-5">A real decision</h2>
-        <div className="rounded-2xl border border-[var(--color-border)] bg-[#111114] p-6 md:p-8 font-mono text-sm leading-relaxed">
+        <div className="rounded-2xl border border-[var(--color-border)] bg-[#111114] [&_strong]:text-white p-6 md:p-8 font-mono text-sm leading-relaxed">
           <p>
             <span className="text-[var(--color-subtext-on-dark)]">problem</span>
             <span className="text-[var(--color-subtext-on-dark)]"> → </span>
@@ -352,7 +352,7 @@ export default function OutreachTemplate({ data }: { data: OutreachPage }) {
             </span>
           </p>
           <p className="mt-4">
-            <span className="text-[var(--color-accent-solid)]">result</span>
+            <span className="text-[#cfffdc]">result</span>
             <span className="text-[var(--color-subtext-on-dark)]"> → </span>
             <span className="text-[var(--color-text-on-dark)]">
               <Emphasis text={data.realDecision.result} />
