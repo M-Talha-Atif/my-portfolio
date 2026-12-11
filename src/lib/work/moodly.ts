@@ -30,8 +30,8 @@ export const moodly: CaseStudy = {
   ],
   problems: [
     {
-      title: 'The result is the product',
-      text: 'At first, mood detection ran in the background and told you later. People were waiting for the one thing they came for, so I made it a direct call that returns the mood and suggestions together.',
+      title: 'Mood detection moved out of the background',
+      text: 'At first, mood detection ran in the background and told you later. The person was waiting for the one thing they came for, so I made it a direct call that returns the mood and suggestions together.',
     },
     {
       title: 'Two people, one spot',
@@ -43,7 +43,7 @@ export const moodly: CaseStudy = {
     },
   ],
   lessons: [
-    'Queues are a tool, not a goal. Ask what the feature really needs.',
+    'Ask whether a feature needs a queue before adding one.',
     'Test the places where two services meet before anything else.',
     'Fewer clicks often help more than more screens.',
   ],

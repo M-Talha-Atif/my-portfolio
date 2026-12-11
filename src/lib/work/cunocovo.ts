@@ -12,7 +12,7 @@ export const cunocovo: CaseStudy = {
   role: 'Full Stack Engineer',
   company: 'Digital Upgraders',
   summary:
-    'Cunocovo is a live social app where creative people share work. My job was to make it faster, fix real bugs and move it to a simpler host, without users noticing.',
+    'Cunocovo is a live social app where creative people share work. My job was to make it faster, fix bugs and move it to a simpler host, without users noticing.',
   problem:
     'The feed took about 3 seconds to load. Some people got the same notification twice or were logged out without a reason. Scrolling felt wrong on phones, and running three apps on AWS cost more time and money than it should.',
   ownedTitle: 'What I did',
@@ -31,7 +31,7 @@ export const cunocovo: CaseStudy = {
   ],
   problems: [
     {
-      title: 'A slow screen is rarely one slow query',
+      title: 'Four causes behind one slow feed',
       text: 'The feed had several causes together. There was a missing index, more columns than the screen used, a poorly shaped query and no cache. I fixed each layer. You can replay it below.',
     },
     {

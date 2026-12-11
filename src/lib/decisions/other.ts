@@ -51,7 +51,7 @@ export const otherDecisions: Decision[] = [
     ],
     decision: 'Each permission has a reach of own, team, department or all. The server reloads the user on every request, denies by default and turns the reach into a database filter.',
     tradeoff: 'One extra database lookup on every request. The reach only protects a module when its code uses it.',
-    learned: ['A route check is not enough. Most leaks happen in which data comes back.', 'A test that fails the build beats a reminder in code review.'],
+    learned: ['A route check is not enough. The query also has to limit which rows come back.', 'A test that fails the build beats a reminder in code review.'],
   },
   {
     id: 'DR-012',
@@ -82,7 +82,7 @@ export const otherDecisions: Decision[] = [
     ],
     decision: 'Call the AI service while the request waits. Keep background jobs only for work nobody is waiting for.',
     tradeoff: 'The request takes as long as the slowest analysis and depends on the AI service being up. If it is not, the app uses the mood the person picked.',
-    learned: ['Queues are a tool, not a goal.'],
+    learned: ['Ask whether a feature needs a queue before adding one.'],
     changeMind: 'With heavier traffic or slower models I would go back to a queue and show progress.',
   },
   {

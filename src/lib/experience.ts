@@ -26,10 +26,13 @@ export const roles: Role[] = [
     place: 'Malaysia, remote',
     period: 'Dec 2025 to Jun 2026',
     points: [
-      'Built the Access Portal and its whole dashboard, where people ask for access and managers approve it.',
-      'Moved calls between services from REST to gRPC. They became about 50% faster.',
+      'Built the Access Portal, where employees ask for access and managers approve it, from the database to the screen.',
+      'Built every page and component of the Next.js dashboard, with a shared component library.',
+      'Connected the portal to the approval service with Kafka events.',
+      'Moved calls between Auth, Identity and the portal from REST to gRPC. They became about 50% faster.',
+      'Added retries and a circuit breaker for the case where Identity is down, so a request fails clearly instead of waiting.',
       'Built a rule engine that gives roles to the right people automatically.',
-      'Moved a search index with more than 5 million documents with no downtime for users.',
+      'Moved a search index with more than 5 million documents to a new structure with no downtime for users.',
     ],
     links: [
       { label: 'Intimec case study', href: '/work/intimec' },
@@ -59,9 +62,9 @@ export const roles: Role[] = [
     period: 'Sep 2023 to Apr 2025',
     points: [
       'Built apps for clients in different countries, often as the only engineer.',
-      'Added timeouts, retries and circuit breakers so one failing service could not break the whole app.',
+      'Added timeouts, retries and a circuit breaker around outside data providers, so a slow provider could not take the app down.',
       'Added AI recipe generation with Gemini to a barcode scanning app, Fridge Buddy.',
-      'Designed databases and security rules so people only see their own data.',
+      'Designed the Firebase data and wrote the security rules, so the database decides who sees what.',
     ],
     links: [],
   },

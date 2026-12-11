@@ -28,7 +28,7 @@ export default function WorkPage() {
 
   return (
     <main id="main" className="wrap">
-      <PageHead label={<>Work<br />{caseStudies.length} case studies</>} title="Systems I built, and what I did in them">
+      <PageHead label={<>Work<br />{caseStudies.length} case studies</>} title="Projects, and my part in each">
         <p className="dek mt-4 max-w-3xl">
           Three from jobs and two side projects. Each one starts with my role and the result, then explains the system, the hard parts
           and what I learned.
