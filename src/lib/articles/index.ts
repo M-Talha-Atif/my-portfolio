@@ -4,6 +4,7 @@ import { why100PercentCpu } from './why-100-percent-cpu'
 import { redisSingleThreaded } from './redis-single-threaded'
 import { silentDesignDecisionsMobileUx } from './silent-design-decisions-mobile-ux'
 import { localhostTalkingToYourself } from './localhost-talking-to-yourself'
+import { eventDrivenArchitecture } from './event-driven-architecture'
 
 export type { Article, ArticleMeta, Block, ExternalPost } from './types'
 
@@ -26,6 +27,10 @@ function blockText(block: Block): string {
       return [...block.head, ...block.rows.flat()].join(' ')
     case 'metrics':
       return block.items.map((m) => `${m.label} ${m.before} ${m.after} ${m.note ?? ''}`).join(' ')
+    case 'figure':
+      return `${block.title} ${block.caption ?? ''}`
+    case 'simulation':
+      return ''
     case 'diagram':
       return block.rows.flatMap((r) => r.nodes.map((n) => `${n.label} ${n.sub ?? ''}`)).join(' ')
     case 'code':
@@ -40,6 +45,7 @@ export function readingMinutes(article: Article): number {
 
 // Newest first. Add new articles to this list.
 export const articles: Article[] = [
+  eventDrivenArchitecture,
   oauthIsNotLogin,
   why100PercentCpu,
   redisSingleThreaded,
