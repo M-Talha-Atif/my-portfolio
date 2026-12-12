@@ -13,6 +13,8 @@ export type DiagramRow = {
   nodes: DiagramNode[]
 }
 
+export type FigureName = 'sync-chain' | 'broker-fanout' | 'channels' | 'order-flow'
+
 export type CalloutTone = 'decision' | 'tradeoff' | 'failure' | 'note'
 
 export type Block =
@@ -25,6 +27,8 @@ export type Block =
   | { type: 'callout'; tone: CalloutTone; title: string; text: string }
   | { type: 'jargon'; term: string; text: string }
   | { type: 'diagram'; title: string; caption?: string; rows: DiagramRow[] }
+  | { type: 'figure'; name: FigureName; title: string; caption?: string }
+  | { type: 'simulation' }
   | { type: 'table'; head: string[]; rows: string[][] }
   | { type: 'metrics'; items: { label: string; before: string; after: string; note?: string }[] }
 

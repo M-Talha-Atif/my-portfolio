@@ -3,6 +3,8 @@ import type { Block, CalloutTone } from '@/lib/articles/types'
 import Inline from './Inline'
 import FlowDiagram from './FlowDiagram'
 import CopyButton from './CopyButton'
+import EventDiagram from './EventDiagrams'
+import OrderFlowSimulation from './OrderFlowSimulation'
 
 export function slugify(text: string): string {
   return text
@@ -89,6 +91,10 @@ function renderBlock(block: Block, i: number) {
       )
     case 'diagram':
       return <FlowDiagram key={i} title={block.title} caption={block.caption} rows={block.rows} />
+    case 'figure':
+      return <EventDiagram key={i} name={block.name} title={block.title} caption={block.caption} />
+    case 'simulation':
+      return <OrderFlowSimulation key={i} />
     case 'table':
       return (
         <div key={i} className="my-6 overflow-x-auto">
