@@ -217,7 +217,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', color: WHITE, fontSize: 22, fontWeight: 700 }}>Muhammad Talha Atif</div>
-                <div style={{ display: 'flex', color: MUTED, fontSize: 18 }}>Senior Full Stack Software Engineer</div>
+                <div style={{ display: 'flex', color: MUTED, fontSize: 18 }}>Senior Full Stack Engineer</div>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>

@@ -11,7 +11,7 @@ export function GET() {
   const lines = [
     '# Muhammad Talha Atif',
     '',
-    'Senior full stack software engineer in Lahore, Pakistan. Web, mobile, backend, AI integrations, agents and infrastructure.',
+    'Senior full stack engineer in Lahore, Pakistan. Web, mobile, backend, AI integrations, agents and infrastructure.',
     '',
     `## Now (${NOW_UPDATED})`,
     ...nowItems.map((n) => `- ${n.kind} ${n.title}. ${n.text}`),

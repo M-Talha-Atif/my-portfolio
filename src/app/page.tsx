@@ -16,9 +16,9 @@ import { PHOTO_PATH, RESUME_PATH } from '@/lib/site'
 import { caseStudies } from '@/lib/work'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Talha Atif, Senior Full Stack Software Engineer',
+  title: 'Talha Atif, Senior Full Stack Engineer',
   description:
-    'Senior full stack software engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.',
+    'Senior full stack engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.',
   path: '',
 })
 
@@ -38,7 +38,7 @@ export default function Home() {
       <div className="split py-10 lg:py-16">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 lg:block lg:space-y-3">
           <Image src={PHOTO_PATH} alt="Talha Atif" width={96} height={96} className="h-14 w-14 rounded-full object-cover lg:h-24 lg:w-24" priority />
-          <p className="meta">Senior full stack software engineer</p>
+          <p className="meta">Senior full stack engineer</p>
           <p className="meta">Lahore, Pakistan</p>
         </div>
 

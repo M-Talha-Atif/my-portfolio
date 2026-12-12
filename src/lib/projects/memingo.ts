@@ -37,8 +37,8 @@ export const memingoProject: Project =  {
             'Created comprehensive UI implementations for all 9 lesson types with consistent design language and smooth animations using Lottie',
             'Integrated complete object detection pipeline: CameraX management, SSD MobileNet v1 configuration, YUV to RGB conversion, and AR overlay system',
             'Connected all REST APIs using Retrofit with proper error handling, offline support, and caching strategies',
-            'Led leaderboard optimization initiative reducing API response times by 67% through Redis caching implementation',
-            'Analyzed query patterns, identified N+1 query bottlenecks, and redesigned caching strategy for high-frequency reads',
+            'Led leaderboard optimization initiative, cutting API response time from 5.2s to 450ms',
+            'Analyzed query patterns, identified N+1 query bottlenecks, and replaced them with a single MongoDB aggregation pipeline that computes every ranking on the server',
             'Maintained 60fps performance during complex operations through careful optimization and state management'
         ],
 
@@ -91,7 +91,7 @@ export const memingoProject: Project =  {
             {
                 layer: 'Caching Layer',
                 technology: 'Redis',
-                purpose: 'High-speed data access for frequently requested content and leaderboard data'
+                purpose: 'High-speed data access for frequently requested content'
             },
             {
                 layer: 'Database Layer',
@@ -114,7 +114,7 @@ export const memingoProject: Project =  {
             {
                 title: 'N+1 Query Problem in Leaderboard API',
                 description: 'The leaderboard system suffered from severe performance degradation due to N+1 query patterns where each user\'s score calculation triggered additional database queries. This created exponential growth in query count as user base expanded, resulting in response times exceeding 5 seconds during peak usage.',
-                solution: 'Restructured database queries to use proper joins and aggregation pipelines. Added strategic indexes on frequently queried fields including user_id, score, and timestamp columns. Implemented Redis caching layer to store computed leaderboard rankings with 5-minute TTL, reducing database load by 85%. The optimization reduced average response time from 5200ms to 450ms, a 67% improvement.'
+                solution: 'Redesigned the per-user queries as a single MongoDB aggregation pipeline that computes all rankings on the server in one pass. The change reduced response time from 5.2s to 450ms.'
             },
             {
                 title: 'Email OTP Verification Failure',
@@ -323,7 +323,7 @@ export const memingoProject: Project =  {
 
     subgraph DataLayer["Data & Cache Layer"]
         MongoDB[(MongoDB<br/>Primary Database)]
-        Redis[(Redis<br/>Cache & Leaderboard)]
+        Redis[(Redis<br/>Cache)]
     end
 
     subgraph ExternalServices["External Services"]
@@ -351,7 +351,7 @@ export const memingoProject: Project =  {
     LessonService -->|Read/Write| MongoDB
     LessonService -->|AI Enhancement| GeminiAPI
     LeaderboardService -->|Read/Write| MongoDB
-    LeaderboardService -->|Cache Rankings| Redis
+    
     VocabularyService -->|Read/Write| MongoDB
     VocabularyService -->|Cache Words| Redis
 
@@ -412,7 +412,7 @@ export const memingoProject: Project =  {
 
         highlights: [
             'Advanced prompt engineering with contextual constraints achieving 78% improvement in AI content relevance',
-            'Leaderboard response caching reducing API latency from 5200ms to 450ms (67% improvement)',
+            'Leaderboard rebuilt as one MongoDB aggregation pipeline, cutting API latency from 5.2s to 450ms',
             'OTP-based email authentication system preventing 95% of bot registrations',
             'Real-time object detection with sub-100ms latency using SSD MobileNet v1',
             'Fallback content pipeline ensuring 99.8% uptime for learning exercises',
@@ -430,7 +430,7 @@ export const memingoProject: Project =  {
             { label: 'System Uptime', value: '99.8%' }
         ],
 
-        results: 'Engineered a comprehensive language learning ecosystem that successfully demonstrates the power of combining AI, AR, and gamification. Achieved 99% positive feedback at live exhibition with users praising the intuitive interface and engaging learning approach. Optimized leaderboard performance reducing response times by 67% through strategic Redis caching implementation. Advanced prompt engineering techniques improved AI-generated content relevance by 78%, ensuring contextually appropriate learning materials. Implemented robust authentication system preventing 95% of bot registrations through OTP verification. Built scalable microservices architecture capable of handling millions of concurrent users while maintaining sub-100ms object detection latency. The platform successfully addresses key pain points in traditional language learning: lack of context, poor pronunciation feedback, and disengagement through tedious exercises.',
+        results: 'Engineered a comprehensive language learning ecosystem that successfully demonstrates the power of combining AI, AR, and gamification. Achieved 99% positive feedback at live exhibition with users praising the intuitive interface and engaging learning approach. Optimized leaderboard performance by replacing N+1 queries with a single MongoDB aggregation pipeline, cutting response time from 5.2s to 450ms. Advanced prompt engineering techniques improved AI-generated content relevance by 78%, ensuring contextually appropriate learning materials. Implemented robust authentication system preventing 95% of bot registrations through OTP verification. Built scalable microservices architecture capable of handling millions of concurrent users while maintaining sub-100ms object detection latency. The platform successfully addresses key pain points in traditional language learning: lack of context, poor pronunciation feedback, and disengagement through tedious exercises.',
 
         demo: 'https://youtube.com/shorts/zQuP206_KRM',
         demoLinks: {

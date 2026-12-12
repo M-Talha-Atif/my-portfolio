@@ -19,11 +19,11 @@ export const pozolazoOutreach: OutreachPage = {
     profileImage: '/personal/profileImage.png',
   },
 
-  heroHighlights: ['Notification race condition fixed on a live platform', 'Leaderboard API cut from 30s to 90ms with Redis', 'Zero-downtime infrastructure migration'],
+  heroHighlights: ['Notification race condition fixed on a live platform', 'Leaderboard API cut from 5.2s to 450ms', 'Zero-downtime infrastructure migration'],
 
   keyStats: [
     { value: '3', label: 'Core dishes, pozole, menudo and birria' },
-    { value: '333x', label: 'Faster leaderboard API in Memingo, 30s to 90ms' },
+    { value: '450ms', label: 'Leaderboard API in Memingo, down from 5.2s' },
     { value: '77%', label: 'Feed API latency cut on a live platform' },
     { value: '0', label: 'Duplicate notifications after my transactional fix' },
   ],
@@ -65,12 +65,12 @@ export const pozolazoOutreach: OutreachPage = {
       {
         trait: 'Ownership',
         description:
-          'Built Memingo and Moodly end to end alone, from data model to deployed app, including the Redis caching that took the Memingo leaderboard from 30 seconds to 90ms.',
+          'Built Memingo and Moodly end to end alone, from data model to deployed app, including the single database query that took the Memingo leaderboard from 5.2 seconds to 450ms.',
       },
       {
         trait: 'Technical decision-making',
         description:
-          'For the leaderboard I precomputed the result ahead of read time instead of tuning the calculation, because reads were frequent. Every call I make names its trade-off.',
+          'For the leaderboard I replaced a query per user with one aggregation that ranks everyone in a single pass, because the cost grew with every new user. Every call I make names its trade-off.',
       },
       {
         trait: 'Production responsibility',

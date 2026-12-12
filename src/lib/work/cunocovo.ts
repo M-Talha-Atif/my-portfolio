@@ -7,8 +7,8 @@ export const cunocovo: CaseStudy = {
   title: 'Fixing a live social app while people use it',
   tagline: 'A social app for photographers and video makers.',
   kind: 'work',
-  years: '2025 to 2026',
-  period: 'Sep 2025 to Jan 2026',
+  years: '2025',
+  period: 'May 2025 to Dec 2025',
   role: 'Full Stack Engineer',
   company: 'Digital Upgraders',
   summary:

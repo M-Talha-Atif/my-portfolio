@@ -9,7 +9,7 @@ export const govhub: CaseStudy = {
   kind: 'work',
   years: '2026',
   period: 'Jun 2026 to Dec 2026',
-  role: 'Founding Engineer (Contract)',
+  role: 'Founding Engineer',
   company: 'myStaffhub',
   summary:
     'GovHub replaces paper leave and attendance forms for JB Marks Local Municipality. Employees use a mobile app. HR, finance and managers use an admin panel. I worked mostly on the API.',

@@ -76,7 +76,7 @@ export default function AboutPage() {
         </nav>
 
         <div>
-          <h1 className="t1">I&rsquo;m Talha, a senior full stack software engineer.</h1>
+          <h1 className="t1">I&rsquo;m Talha, a senior full stack engineer.</h1>
           <div className="read mt-6">
             <p>
               I started with Android at HannSoft, building apps for clients in different countries. I joined the client

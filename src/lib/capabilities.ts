@@ -2,19 +2,34 @@
 
 export const capabilities = [
   {
-    title: 'At work',
-    text: 'Java, Spring Boot, Kafka, gRPC, PostgreSQL, OpenSearch, Node.js, NestJS, Prisma, Redis, Next.js, React, TypeScript, Android, Firebase, Docker, GitHub Actions, AWS and Fly.io.',
-    proof: { label: 'Experience', href: '/about/experience' },
-  },
-  {
-    title: 'In my own projects',
-    text: 'React Native, Expo, Kotlin, Jetpack Compose, Python, FastAPI, Flask, RabbitMQ, MongoDB, Gemini, Hugging Face models and YOLO.',
+    title: 'AI and machine learning',
+    text: 'Agentic AI, LangChain, LangGraph, CrewAI, RAG, Hugging Face Transformers (DeepFace, HuBERT), TensorFlow Lite, OpenAI, pgVector, Context Engineering, NumPy and Loop Engineering.',
     proof: { label: 'Moodly and Memingo', href: '/work' },
   },
   {
-    title: 'Studying',
-    text: 'LangChain, LangGraph, CrewAI and retrieval for AI agents. Kubernetes. I have used these only in practice projects.',
-    proof: { label: 'What I am doing now', href: '/#now' },
+    title: 'Backend',
+    text: 'Java, Spring Boot, Spring MVC, Spring Security, Python, Node.js, NestJS, FastAPI, Flask, REST APIs, gRPC and microservices.',
+    proof: { label: 'Experience', href: '/about/experience' },
+  },
+  {
+    title: 'Frontend',
+    text: 'React, Next.js, TypeScript and Zustand.',
+    proof: { label: 'Case studies', href: '/work' },
+  },
+  {
+    title: 'Database and messaging',
+    text: 'PostgreSQL, MongoDB, Redis, Kafka, vector databases, Firebase, Firebase Cloud Messaging and Supabase.',
+    proof: { label: 'Intimec case study', href: '/work/intimec' },
+  },
+  {
+    title: 'DevOps and cloud',
+    text: 'Docker, GitHub Actions CI/CD, AWS (S3, RDS, EC2), Git, Kubernetes, CodeRabbit and Jenkins.',
+    proof: { label: 'Cunocovo case study', href: '/work/cunocovo' },
+  },
+  {
+    title: 'Also used',
+    text: 'OpenSearch, Prisma, Android, Kotlin, Jetpack Compose, React Native, Expo, RabbitMQ and Fly.io.',
+    proof: { label: 'All case studies', href: '/work' },
   },
 ]
 
@@ -45,4 +60,4 @@ export const aiWork = [
   },
 ]
 
-export const aiTools = ['Gemini', 'Hugging Face', 'DeepFace', 'YOLO', 'FastAPI']
+export const aiTools = ['Gemini', 'Hugging Face', 'DeepFace', 'TensorFlow Lite', 'FastAPI']
