@@ -25,7 +25,7 @@ author. Light theme by default, dark behind a switch.
 
 | Route | File | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | First screen is `components/site/Hero.tsx`: identity, measured results, the Intimec system as a left-to-right pipeline (`PipelineMap`, same data as the case study map) and section tiles. Then a recommendation, current work, case studies, writing and contact |
+| `/` | `src/app/page.tsx` | First screen is `components/site/Hero.tsx`: identity, measured results, the Intimec system as a left-to-right pipeline (`PipelineMap`, same data as the case study map). Then current work, case studies, writing and contact |
 | `/work`, `/work/[slug]` | `src/app/work/` | Case studies from `src/lib/work/` |
 | `/decisions`, `/decisions/[id]` | `src/app/decisions/` | Decision records from `src/lib/decisions/` |
 | `/writing`, `/writing/[slug]`, `/writing/topic/[topic]` | `src/app/writing/` | Articles from `src/lib/articles/`, topics in `src/lib/writing.ts` |

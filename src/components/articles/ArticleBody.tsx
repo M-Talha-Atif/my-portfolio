@@ -20,7 +20,7 @@ const calloutStyle: Record<CalloutTone, string> = {
   note: 'call',
 }
 
-const prose = 'font-serif text-[1.2rem] leading-[1.75] text-ink sm:text-[1.25rem]'
+const prose = 'font-serif text-[1.125rem] leading-[1.7] text-ink'
 
 // Diagrams and the simulation are allowed to be a little wider than the text, as pictures are on Medium.
 const WIDE = 'lg:-mx-14'
