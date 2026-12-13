@@ -11,6 +11,7 @@ export const silentDesignDecisionsMobileUx: Article = {
   source: 'Originally published on Medium. Based on building Moodly, a side project that suggests activities from your mood.',
   ogLines: ['The Silent Design Decisions', 'That Make Users Feel Understood'],
   ogDescription: 'The colour, spacing and feedback choices made while building Moodly.',
+  cover: '/covers/silent-design-decisions-mobile-ux.png',
   ogPhones: [
     '/moodlyProject/mobileImages/IMG-20251123-WA0029.jpg',
     '/moodlyProject/mobileImages/IMG-20251123-WA0032.jpg',

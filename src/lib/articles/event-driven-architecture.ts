@@ -11,6 +11,7 @@ export const eventDrivenArchitecture: Article = {
   source: 'Written for this site. The simulation in section 12 is an illustration, not a measurement.',
   ogLines: ['Event-driven architecture', 'How services talk through events'],
   ogDescription: 'One online store order, five services, and what changes when they announce events instead of calling each other.',
+  cover: '/covers/event-driven-architecture.png',
   blocks: [
     {
       type: 'p',
