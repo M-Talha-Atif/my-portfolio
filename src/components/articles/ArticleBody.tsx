@@ -23,8 +23,8 @@ const calloutStyle: Record<CalloutTone, string> = {
 
 const prose = 'font-serif text-[1.125rem] leading-[1.7] text-ink'
 
-// Diagrams and the simulation are allowed to be a little wider than the text, as pictures are on Medium.
-const WIDE = 'lg:-mx-14'
+// Diagrams and the simulation may run a little past the text on the right. Not on the left: the contents list sits there.
+const WIDE = 'lg:-mr-14'
 
 function renderBlock(block: Block, i: number) {
   switch (block.type) {
