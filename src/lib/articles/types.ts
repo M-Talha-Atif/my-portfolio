@@ -28,6 +28,8 @@ export type Block =
   | { type: 'jargon'; term: string; text: string }
   | { type: 'diagram'; title: string; caption?: string; rows: DiagramRow[] }
   | { type: 'figure'; name: FigureName; title: string; caption?: string }
+  /** A picture from /public. `alt` says what it shows. `full` is an optional larger version that opens in a new tab. */
+  | { type: 'image'; src: string; alt: string; width: number; height: number; caption?: string; full?: string }
   | { type: 'simulation' }
   | { type: 'table'; head: string[]; rows: string[][] }
   | { type: 'metrics'; items: { label: string; before: string; after: string; note?: string }[] }
