@@ -36,12 +36,13 @@ export default function Hero() {
               Lahore, Pakistan
             </p>
           </div>
-          <h1 id="hero-title" className="disp mt-3 max-w-3xl">
-            Senior full stack engineer. Spring Boot and NestJS services, with Next.js on top.
+          <h1 id="hero-title" className="disp mt-3 max-w-4xl" style={{ fontSize: 'clamp(1.9rem, 1rem + 2.6vw, 3rem)' }}>
+            I’m Talha, a senior full stack engineer. I took one live app’s feed from three seconds to 700 milliseconds and built the access
+            portal at Intimec.
           </h1>
           <p className="dek mt-4 max-w-2xl">
-            I started with Android apps for clients and built Moodly on my own. I have worked remotely with teams and clients on five
-            continents.
+            I started with Android apps for clients and built Moodly on my own. My recent work is mostly Spring Boot and NestJS services
+            with the Next.js screens on top. I have worked remotely with teams and clients on five continents.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/work" className="btn btn-p">
