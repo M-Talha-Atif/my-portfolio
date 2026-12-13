@@ -20,7 +20,10 @@ const calloutStyle: Record<CalloutTone, string> = {
   note: 'call',
 }
 
-const prose = 'max-w-[60ch] font-serif text-[1.18rem] leading-[1.7] text-ink'
+const prose = 'font-serif text-[1.2rem] leading-[1.75] text-ink sm:text-[1.25rem]'
+
+// Diagrams and the simulation are allowed to be a little wider than the text, as pictures are on Medium.
+const WIDE = 'lg:-mx-14'
 
 function renderBlock(block: Block, i: number) {
   switch (block.type) {
@@ -73,7 +76,7 @@ function renderBlock(block: Block, i: number) {
           <div className="meta mb-1" style={{ color: 'var(--ink)' }}>
             {block.title}
           </div>
-          <p className="max-w-[62ch] leading-7">
+          <p className="leading-7">
             <Inline text={block.text} />
           </p>
         </aside>
@@ -84,17 +87,29 @@ function renderBlock(block: Block, i: number) {
           <div className="meta mb-1" style={{ color: 'var(--signal)' }}>
             <span aria-hidden="true">🚨 </span>Jaggy jaggy alert: {block.term}
           </div>
-          <p className="max-w-[62ch] leading-7">
+          <p className="leading-7">
             <Inline text={block.text} />
           </p>
         </aside>
       )
     case 'diagram':
-      return <FlowDiagram key={i} title={block.title} caption={block.caption} rows={block.rows} />
+      return (
+        <div key={i} className={WIDE}>
+          <FlowDiagram title={block.title} caption={block.caption} rows={block.rows} />
+        </div>
+      )
     case 'figure':
-      return <EventDiagram key={i} name={block.name} title={block.title} caption={block.caption} />
+      return (
+        <div key={i} className={WIDE}>
+          <EventDiagram name={block.name} title={block.title} caption={block.caption} />
+        </div>
+      )
     case 'simulation':
-      return <OrderFlowSimulation key={i} />
+      return (
+        <div key={i} className={WIDE}>
+          <OrderFlowSimulation />
+        </div>
+      )
     case 'table':
       return (
         <div key={i} className="my-6 overflow-x-auto">
