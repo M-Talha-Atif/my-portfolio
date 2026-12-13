@@ -55,6 +55,8 @@ export const intimec: CaseStudy = {
     'Silent failures are the dangerous ones. Check that the record exists, not only that the result looks right.',
   ],
   stack: ['Java', 'Spring Boot', 'Kafka', 'gRPC', 'PostgreSQL', 'OpenSearch', 'Next.js', 'TypeScript', 'Docker', 'GitHub Actions'],
+  /** Plain labels for the facts panel. The tools themselves stay in `stack` for search. */
+  areas: ['Web dashboard', 'Backend services', 'Events', 'Search'],
   links: [
     { label: 'Product website', href: 'https://www.aidentx.com/igax' },
     { label: 'Demo video', href: 'https://youtu.be/OK640zuXBr8' },
@@ -68,20 +70,20 @@ export const intimec: CaseStudy = {
     { src: '/intimecProject/screens/workflow-designer.jpg', caption: 'Approval workflow designer', width: 1400, height: 646 },
   ],
   map: [
-    { boxes: [{ name: 'Next.js dashboard', mine: true }] },
-    { link: 'HTTPS', boxes: [{ name: 'API gateway', note: 'login check and limits' }] },
+    { boxes: [{ name: 'Dashboard', mine: true }] },
+    { link: 'Requests', boxes: [{ name: 'Entry point', note: 'login check and limits' }] },
     {
-      link: 'REST and gRPC',
+      link: 'Calls between services',
       tone: 'signal',
       boxes: [
-        { name: 'Auth' },
+        { name: 'Login' },
         { name: 'Access Portal', mine: true },
         { name: 'Identity', note: 'roles and rule engine', mine: true },
         { name: 'App permissions' },
       ],
     },
-    { link: 'Kafka events', tone: 'amber', boxes: [{ name: 'Workflow', note: 'approvals' }, { name: 'Core', note: 'audit and logs' }] },
-    { link: 'Storage', boxes: [{ name: 'PostgreSQL' }, { name: 'OpenSearch' }] },
+    { link: 'Events', tone: 'amber', boxes: [{ name: 'Workflow', note: 'approvals' }, { name: 'Core', note: 'audit and logs' }] },
+    { link: 'Data', boxes: [{ name: 'Database' }, { name: 'Search index' }] },
   ],
   showArchitectureTable: true,
 }

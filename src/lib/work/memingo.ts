@@ -33,6 +33,8 @@ export const memingo: CaseStudy = {
   ],
   lessons: ['When something is read far more than it changes, do the work when it changes.'],
   stack: ['React', 'Kotlin', 'Jetpack Compose', 'Flask', 'MongoDB', 'Redis', 'YOLO', 'Gemini'],
+  /** Plain labels for the facts panel. The tools themselves stay in `stack` for search. */
+  areas: ['Android app', 'Web app', 'Backend', 'AI tutor'],
   links: [
     { label: 'Demo video', href: 'https://youtu.be/a1Akh-M-9LY' },
   ],
@@ -45,7 +47,7 @@ export const memingo: CaseStudy = {
   ],
   map: [
     { boxes: [{ name: 'Android app', mine: true }, { name: 'Web app', mine: true }] },
-    { link: 'REST', tone: 'signal', boxes: [{ name: 'Flask backend', mine: true }] },
-    { link: 'Storage', boxes: [{ name: 'MongoDB' }, { name: 'Redis', note: 'leaderboard' }] },
+    { link: 'Requests', tone: 'signal', boxes: [{ name: 'Backend', mine: true }] },
+    { link: 'Data', boxes: [{ name: 'Database' }, { name: 'Fast store', note: 'leaderboard' }] },
   ],
 }

@@ -48,6 +48,8 @@ export const moodly: CaseStudy = {
     'Fewer clicks often help more than more screens.',
   ],
   stack: ['NestJS', 'FastAPI', 'Python', 'React Native', 'Expo', 'PostgreSQL', 'MongoDB', 'Redis', 'RabbitMQ', 'AWS S3', 'Gemini'],
+  /** Plain labels for the facts panel. The tools themselves stay in `stack` for search. */
+  areas: ['Mobile app', 'Website', 'Backend API', 'AI service'],
   links: [
     { label: 'Demo video', href: 'https://youtu.be/t1LwExQCpE0' },
     { label: 'Try it in the browser', href: 'https://appetize.io/app/b_jy4luvflr2e72c53yqdcpewubu' },
@@ -60,9 +62,9 @@ export const moodly: CaseStudy = {
     { src: '/moodlyProject/mobileImages/IMG-20251123-WA0019.jpg', caption: 'Phone app', width: 702, height: 1600, phone: true },
   ],
   map: [
-    { boxes: [{ name: 'Phone app', note: 'React Native', mine: true }, { name: 'Website', mine: true }] },
-    { link: 'HTTPS', tone: 'signal', boxes: [{ name: 'NestJS API', mine: true }, { name: 'Python AI service', note: 'face, voice, text', mine: true }] },
-    { link: 'Slow jobs', tone: 'amber', boxes: [{ name: 'RabbitMQ and a worker', mine: true }] },
-    { link: 'Storage', boxes: [{ name: 'PostgreSQL' }, { name: 'MongoDB' }, { name: 'AWS S3' }] },
+    { boxes: [{ name: 'Phone app', mine: true }, { name: 'Website', mine: true }] },
+    { link: 'Requests', tone: 'signal', boxes: [{ name: 'Backend API', mine: true }, { name: 'AI service', note: 'face, voice, text', mine: true }] },
+    { link: 'Slow jobs', tone: 'amber', boxes: [{ name: 'Background worker', mine: true }] },
+    { link: 'Data', boxes: [{ name: 'Database' }, { name: 'Document store' }, { name: 'File storage' }] },
   ],
 }

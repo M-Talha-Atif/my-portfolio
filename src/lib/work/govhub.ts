@@ -48,6 +48,8 @@ export const govhub: CaseStudy = {
     'Design for the input you will really get, where some rows will be bad.',
   ],
   stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Next.js', 'Cloudflare R2', 'Docker', 'GitHub Actions'],
+  /** Plain labels for the facts panel. The tools themselves stay in `stack` for search. */
+  areas: ['Admin panel', 'Backend API', 'Permissions', 'Background jobs'],
   links: [{ label: 'Live site', href: 'https://mystaffhub.org' }],
   hero: '/jbmarksProject/hero/hero.png',
   screens: [
@@ -58,9 +60,9 @@ export const govhub: CaseStudy = {
     { src: '/jbmarksProject/mobileImages/leave-overview-dark.jpeg', caption: 'Leave balance', width: 702, height: 1600, phone: true },
   ],
   map: [
-    { boxes: [{ name: 'Mobile app', note: 'staff' }, { name: 'Next.js admin panel', note: 'HR and managers', mine: true }] },
-    { link: 'HTTPS', tone: 'signal', boxes: [{ name: 'NestJS API', note: 'login, permissions and reach', mine: true }] },
-    { link: 'Background jobs', tone: 'amber', boxes: [{ name: 'Redis and BullMQ', note: 'imports and reminders' }] },
-    { link: 'Storage', boxes: [{ name: 'PostgreSQL' }, { name: 'Cloudflare R2', note: 'files' }] },
+    { boxes: [{ name: 'Mobile app', note: 'staff' }, { name: 'Admin panel', note: 'HR and managers', mine: true }] },
+    { link: 'Requests', tone: 'signal', boxes: [{ name: 'Backend API', note: 'login, permissions and reach', mine: true }] },
+    { link: 'Background jobs', tone: 'amber', boxes: [{ name: 'Job queue', note: 'imports and reminders' }] },
+    { link: 'Data', boxes: [{ name: 'Database' }, { name: 'File storage' }] },
   ],
 }

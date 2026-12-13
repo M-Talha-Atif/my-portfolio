@@ -169,8 +169,8 @@ textarea::placeholder {
   }
   @media (min-width: 1024px) {
     .split {
-      grid-template-columns: 160px minmax(0, 1fr);
-      gap: 40px;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 32px;
     }
     .sec {
       padding-block: 36px;
@@ -181,8 +181,8 @@ textarea::placeholder {
       padding-inline: 72px;
     }
     .split {
-      grid-template-columns: 200px minmax(0, 1fr);
-      gap: 56px;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 40px;
     }
   }
 
