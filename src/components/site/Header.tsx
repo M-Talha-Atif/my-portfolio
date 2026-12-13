@@ -20,7 +20,7 @@ export default function Header({ searchItems }: { searchItems: SearchItem[] }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-sheet focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="wrap flex h-16 items-center justify-between gap-4">
+      <div className="wrap flex h-14 items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-baseline gap-3">
           <span className="font-serif text-[1.4rem] font-medium leading-none">Talha Atif</span>
           <span className="meta hidden 2xl:inline">Engineering record</span>
@@ -51,7 +51,7 @@ export default function Header({ searchItems }: { searchItems: SearchItem[] }) {
       </div>
 
       <dialog ref={menu} aria-label="Menu" className="m-0 h-[100dvh] max-h-none w-screen max-w-none p-0">
-        <div className="wrap flex h-16 items-center justify-between border-b border-rule">
+        <div className="wrap flex h-14 items-center justify-between border-b border-rule">
           <span className="font-serif text-[1.4rem] font-medium">Talha Atif</span>
           <button type="button" onClick={() => menu.current?.close()} className="h-10 px-2 font-semibold">
             Close
