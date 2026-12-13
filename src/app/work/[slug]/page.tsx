@@ -61,7 +61,7 @@ export default async function CaseStudyPage({ params }: Props) {
     ['Role', study.role],
     [study.kind === 'personal' ? 'Type' : 'Company', study.company],
     ['Period', study.period],
-    ['Tools', study.stack.join(', ')],
+    ['Areas', study.areas.join(', ')],
   ].filter(([, value]) => value)
 
   return (

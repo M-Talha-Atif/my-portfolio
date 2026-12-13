@@ -17,7 +17,7 @@ const HEADLINE: Headline[] = [
 
 // Short labels that sit under the lane they describe. Both come from the Intimec decisions.
 const CALLOUTS: PipelineCallout[] = [
-  { lane: 2, text: 'REST to gRPC, about 50% faster', href: '/decisions/dr-002' },
+  { lane: 2, text: 'Calls between services, about 50% faster', href: '/decisions/dr-002' },
   { lane: 4, text: '5M documents moved, no downtime', href: '/decisions/dr-003' },
 ]
 

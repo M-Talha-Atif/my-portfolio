@@ -49,6 +49,8 @@ export const cunocovo: CaseStudy = {
     'When there is no error, look at the data that actually travels.',
   ],
   stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Drizzle', 'WebSockets', 'Docker', 'Fly.io'],
+  /** Plain labels for the facts panel. The tools themselves stay in `stack` for search. */
+  areas: ['Web apps', 'Backend API', 'Hosting'],
   links: [{ label: 'Live site', href: 'https://uppercase.cc/' }],
   hero: '/cunocovoProject/hero/hero.png',
   screens: [
@@ -57,9 +59,9 @@ export const cunocovo: CaseStudy = {
     { src: '/cunocovoProject/about.png', caption: 'About the community', width: 517, height: 725, phone: true },
   ],
   map: [
-    { boxes: [{ name: 'User app', note: 'Next.js', mine: true }, { name: 'Admin panel', note: 'Next.js', mine: true }] },
-    { link: 'REST and WebSockets', tone: 'signal', boxes: [{ name: 'Node.js and Express API', mine: true }] },
-    { link: 'Storage', boxes: [{ name: 'PostgreSQL on Supabase' }, { name: 'Email service' }] },
-    { link: 'Hosting', tone: 'amber', boxes: [{ name: 'Fly.io with Docker', note: 'moved from AWS EC2', mine: true }] },
+    { boxes: [{ name: 'User app', mine: true }, { name: 'Admin panel', mine: true }] },
+    { link: 'Requests and live updates', tone: 'signal', boxes: [{ name: 'Backend API', mine: true }] },
+    { link: 'Data', boxes: [{ name: 'Database' }, { name: 'Email service' }] },
+    { link: 'Hosting', tone: 'amber', boxes: [{ name: 'Cloud hosting', note: 'moved to a new cloud host', mine: true }] },
   ],
 }

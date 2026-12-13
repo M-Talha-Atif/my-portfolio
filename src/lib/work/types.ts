@@ -39,6 +39,8 @@ export type CaseStudy = {
   problems: { title: string; text: string }[]
   lessons: string[]
   stack: string[]
+  /** Plain labels shown on the page instead of tool names. */
+  areas: string[]
   links: { label: string; href: string }[]
   hero: string
   /** YouTube video id of a demo, shown on the case study. */
