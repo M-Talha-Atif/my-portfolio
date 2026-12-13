@@ -86,23 +86,16 @@ export default async function ArticlePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbs([['Writing', '/writing'], [article.title, `/writing/${article.slug}`]])} />
 
-      <nav aria-label="Breadcrumb" className="meta pt-8">
+      <nav aria-label="Breadcrumb" className="meta mx-auto max-w-[42.5rem] pt-6">
         <Link href="/writing">Writing</Link> / {topic ? <Link href={`/writing/topic/${topic.slug}`}>{topic.name}</Link> : article.category}
       </nav>
 
-      <div className="split py-8 xl:grid-cols-[220px_minmax(0,44rem)_minmax(0,1fr)] xl:gap-12">
-        <aside className="hidden lg:block">
-          <nav aria-label="On this page" className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
-            <p className="meta mb-2">On this page</p>
-            <Toc items={toc} />
-          </nav>
-        </aside>
-
-        <article className="min-w-0 max-w-[44rem]">
+      <div className="mx-auto max-w-[42.5rem] pb-10 pt-5">
+        <article className="min-w-0">
           <header>
             <h1 className="t1">{article.title}</h1>
-            <p className="dek mt-4">{article.description}</p>
-            <div className="mt-6 flex items-center gap-3 border-y border-rule py-3">
+            <p className="dek mt-3 max-w-none">{article.description}</p>
+            <div className="mt-5 flex items-center gap-3 border-y border-rule py-3">
               <Image src={PHOTO_PATH} alt="" width={40} height={40} className="rounded-full object-cover" />
               <div>
                 <div className="text-sm font-semibold">Muhammad Talha Atif</div>
@@ -119,14 +112,14 @@ export default async function ArticlePage({ params }: Props) {
               height={article.cover ? (article.coverHeight ?? 630) : 630}
               priority
               unoptimized={!article.cover}
-              sizes="(min-width: 1024px) 704px, 100vw"
-              className="mt-6 h-auto w-full border border-rule2"
+              sizes="(min-width: 720px) 680px, 100vw"
+              className="mt-5 h-auto w-full border border-rule2"
             />
-            <p className="muted mt-4">{article.source}</p>
+            <p className="muted mt-3 max-w-none">{article.source}</p>
           </header>
 
           {toc.length > 0 && (
-            <details className="card mt-6 lg:hidden">
+            <details className="card mt-5">
               <summary className="cursor-pointer font-semibold">Contents</summary>
               <div className="mt-3">
                 <Toc items={toc} />
@@ -134,12 +127,20 @@ export default async function ArticlePage({ params }: Props) {
             </details>
           )}
 
-          <div id="article-body" className="mt-4">
+          <div id="article-body" className="mt-2">
             <ArticleBody blocks={article.blocks} />
           </div>
           <ReadingProgress targetId="article-body" />
 
-          <footer className="mt-14 border-t border-ink pt-6">
+          <footer className="mt-12 border-t border-ink pt-6">
+            {source && (
+              <p className="meta mb-5">
+                This article comes from{' '}
+                <Link href={`/work/${source.slug}`} className="lnk">
+                  {source.name} case study
+                </Link>
+              </p>
+            )}
             <p className="t3">Working on something similar?</p>
             <p className="muted mt-1">If this problem looks familiar, I would be glad to talk it through.</p>
             <Link href="/contact?intent=talk" className="btn btn-p btn-s mt-4">
@@ -147,11 +148,21 @@ export default async function ArticlePage({ params }: Props) {
             </Link>
 
             <h2 className="meta mt-10">More articles</h2>
-            <div className="rows mt-2">
+            <div className="mt-3 grid gap-5 sm:grid-cols-2">
               {related.map((a) => (
-                <Link key={a.slug} href={`/writing/${a.slug}`} className="row-link">
-                  <span className="t3">{a.title}</span>
-                  <span className="meta">
+                <Link key={a.slug} href={`/writing/${a.slug}`} className="group block">
+                  {a.cover && (
+                    <Image
+                      src={a.cover}
+                      alt=""
+                      width={a.coverWidth ?? 1200}
+                      height={a.coverHeight ?? 630}
+                      sizes="(min-width: 720px) 330px, 100vw"
+                      className="h-auto w-full border border-rule2"
+                    />
+                  )}
+                  <span className="t3 mt-3 block group-hover:underline">{a.title}</span>
+                  <span className="meta mt-1 block">
                     {topicName(a.category)}, {a.readingMinutes} min
                   </span>
                 </Link>
@@ -174,16 +185,6 @@ export default async function ArticlePage({ params }: Props) {
           </footer>
         </article>
 
-        <aside aria-label="About this article" className="lg:col-start-2 xl:col-start-3">
-          {source && (
-            <>
-              <p className="meta">This article comes from</p>
-              <Link href={`/work/${source.slug}`} className="lnk mt-2 inline-block">
-                {source.name} case study
-              </Link>
-            </>
-          )}
-        </aside>
       </div>
 
       <Footer />
