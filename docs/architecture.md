@@ -64,7 +64,7 @@ src/lib/
   Add the method to the "How I measure" table on `/about`.
 - **A new case study** is a file in `src/lib/work/` plus a line in `index.ts`.
 - **A new decision** is one object in `src/lib/decisions/`. The last option in `options` is the chosen one.
-- **Articles** are typed block lists (`h2`, `h3`, `p`, `ul`, `ol`, `code`, `callout`, `jargon`, `diagram`, `figure`, `simulation`,
+- **Articles** are typed block lists (`h2`, `h3`, `p`, `ul`, `ol`, `code`, `callout`, `jargon`, `diagram`, `figure`, `image`, `simulation`,
   `table`, `metrics`). `ArticleBody` renders them and `Inline` handles `code`, **bold** and links.
 - **Legacy.** `src/lib/projects.ts` is not imported. Do not edit it.
 

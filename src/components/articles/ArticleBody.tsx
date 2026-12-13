@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import type { Block, CalloutTone } from '@/lib/articles/types'
 import Inline from './Inline'
@@ -22,8 +23,8 @@ const calloutStyle: Record<CalloutTone, string> = {
 
 const prose = 'font-serif text-[1.125rem] leading-[1.7] text-ink'
 
-// Diagrams and the simulation are allowed to be a little wider than the text, as pictures are on Medium.
-const WIDE = 'lg:-mx-14'
+// Diagrams and the simulation may run a little past the text on the right. Not on the left: the contents list sits there.
+const WIDE = 'lg:-mr-14'
 
 function renderBlock(block: Block, i: number) {
   switch (block.type) {
@@ -102,6 +103,27 @@ function renderBlock(block: Block, i: number) {
       return (
         <div key={i} className={WIDE}>
           <EventDiagram name={block.name} title={block.title} caption={block.caption} />
+        </div>
+      )
+    case 'image':
+      return (
+        <div key={i} className={WIDE}>
+          <figure className="my-6">
+            <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(min-width: 1024px) 792px, 100vw" className="h-auto w-full border border-rule2" />
+            {(block.caption || block.full) && (
+              <figcaption className="mt-2 text-[0.85rem] leading-snug text-ink2">
+                {block.caption}
+                {block.full && (
+                  <>
+                    {block.caption ? ' ' : ''}
+                    <a href={block.full} target="_blank" rel="noopener noreferrer" className="lnk">
+                      Open the larger version
+                    </a>
+                  </>
+                )}
+              </figcaption>
+            )}
+          </figure>
         </div>
       )
     case 'simulation':

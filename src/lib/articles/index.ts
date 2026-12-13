@@ -29,6 +29,8 @@ function blockText(block: Block): string {
       return block.items.map((m) => `${m.label} ${m.before} ${m.after} ${m.note ?? ''}`).join(' ')
     case 'figure':
       return `${block.title} ${block.caption ?? ''}`
+    case 'image':
+      return block.caption ?? ''
     case 'simulation':
       return ''
     case 'diagram':
