@@ -3,7 +3,7 @@ import Link from 'next/link'
 import PipelineMap, { type PipelineCallout } from './PipelineMap'
 import { Evidence } from './ui'
 import type { Result } from '@/lib/evidence'
-import { NAV, PHOTO_PATH, RESUME_PATH } from '@/lib/site'
+import { PHOTO_PATH, RESUME_PATH } from '@/lib/site'
 import { getCaseStudy } from '@/lib/work'
 
 type Headline = Result & { lead: string; detail: string; href: string }
@@ -36,13 +36,14 @@ export default function Hero() {
               Lahore, Pakistan
             </p>
           </div>
-          <h1 id="hero-title" className="disp mt-3 max-w-4xl" style={{ fontSize: 'clamp(1.9rem, 1rem + 2.6vw, 3rem)' }}>
+          <h1 id="hero-title" className="disp mt-3 max-w-4xl">
             I’m Talha, a senior full stack engineer. I took one live app’s feed from three seconds to 700 milliseconds and built the access
             portal at Intimec.
           </h1>
           <p className="dek mt-4 max-w-2xl">
-            I started with Android apps for clients and built Moodly on my own. My recent work is mostly Spring Boot and NestJS services
-            with the Next.js screens on top. I have worked remotely with teams and clients on five continents.
+            I make systems faster, safer and easier to change. I have given more than 5,000 people access in one batch, moved three apps
+            between clouds without users noticing, and built approval steps that HR can change without a release. I started with Android
+            apps for clients and built Moodly on my own. I have worked remotely with teams and clients on five continents.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/work" className="btn btn-p">
@@ -61,7 +62,7 @@ export default function Hero() {
           <ul aria-label="Biggest results" className="border-y-2 border-ink">
             {HEADLINE.map((p) => (
               <li key={p.value} className="border-b border-rule2 last:border-b-0">
-                <Link href={p.href} className="grid grid-cols-[8.75rem_minmax(0,1fr)] items-center gap-3 py-3 hover:bg-sheet">
+                <Link href={p.href} className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4 py-3 hover:bg-sheet">
                   <span className="stat">{p.value}</span>
                   <span className="block">
                     <span className="block font-semibold leading-snug">
@@ -103,26 +104,6 @@ export default function Hero() {
           <PipelineMap lanes={intimec.map} callouts={CALLOUTS} />
         </figure>
       )}
-
-      <nav aria-label="Sections" className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-base border border-ink bg-ink sm:grid-cols-3 lg:mt-5 lg:grid-cols-5">
-        {NAV.map((n, i) => (
-          <Link
-            key={n.href}
-            href={n.href}
-            className={`flex min-h-[4.5rem] flex-col justify-between gap-1 p-3 ${i === 0 ? 'bg-[var(--accent)] text-onaccent' : 'bg-paper hover:bg-sheet'} ${i === NAV.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
-          >
-            <span className="font-mono text-[0.7rem] tracking-wide" style={{ opacity: 0.7 }}>
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <span>
-              <span className="t3 block">{n.label}</span>
-              <span className="block text-xs leading-snug" style={{ opacity: 0.8 }}>
-                {n.hint}
-              </span>
-            </span>
-          </Link>
-        ))}
-      </nav>
     </section>
   )
 }

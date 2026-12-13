@@ -10,7 +10,7 @@ export function Evidence({ level }: { level: EvidenceLevel }) {
 /** Page opener: small label in the margin column, title and intro beside it. */
 export function PageHead({ label, title, children }: { label: React.ReactNode; title: string; children?: React.ReactNode }) {
   return (
-    <header className="split pb-8 pt-10 lg:pt-14">
+    <header className="split pb-6 pt-6 lg:pt-8">
       <div className="meta">{label}</div>
       <div>
         <h1 className="t1 max-w-3xl">{title}</h1>

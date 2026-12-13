@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 import Hero from '@/components/site/Hero'
 import Now from '@/components/site/Now'
-import { Impact, Recommendation, WorkedWith } from '@/components/site/People'
+import { Impact, WorkedWith } from '@/components/site/People'
 import { Evidence, MoreLink, Section } from '@/components/site/ui'
 import { articlesMetadata } from '@/lib/articles'
 import { aiTools, aiWork } from '@/lib/capabilities'
@@ -28,8 +28,6 @@ export default function Home() {
     <main id="main" className="wrap">
       {/* First screen: who, proof, how I build, where next */}
       <Hero />
-
-      <Recommendation />
 
       <Section id="now" name="What I am doing now" note={`Updated ${NOW_UPDATED}.`}>
         <Now />
