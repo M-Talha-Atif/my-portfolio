@@ -15,7 +15,7 @@ export const intimec: CaseStudy = {
     'Intimec builds identity governance software. It controls who can use which system and keeps a record of every change. I owned the part where employees ask for access and managers approve it.',
   problem:
     'Access requests lived in emails and spreadsheets. Nobody knew where a request was, a request could be half saved, and nobody could prove who approved what. In this kind of product, that record is the whole point.',
-  ownedTitle: 'What I owned',
+  ownedTitle: 'What I built',
   owned: [
     'The Access Portal, from the database to the screen',
     'The whole Next.js dashboard, every page and component',
