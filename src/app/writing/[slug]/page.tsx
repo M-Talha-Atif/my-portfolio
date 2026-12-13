@@ -86,11 +86,19 @@ export default async function ArticlePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbs([['Writing', '/writing'], [article.title, `/writing/${article.slug}`]])} />
 
-      <nav aria-label="Breadcrumb" className="meta mx-auto max-w-[42.5rem] pt-6">
-        <Link href="/writing">Writing</Link> / {topic ? <Link href={`/writing/topic/${topic.slug}`}>{topic.name}</Link> : article.category}
-      </nav>
+      <div className="mx-auto max-w-[42.5rem] lg:max-w-[58.5rem]">
+        <nav aria-label="Breadcrumb" className="meta pt-6 lg:pl-[16rem]">
+          <Link href="/writing">Writing</Link> / {topic ? <Link href={`/writing/topic/${topic.slug}`}>{topic.name}</Link> : article.category}
+        </nav>
 
-      <div className="mx-auto max-w-[42.5rem] pb-10 pt-5">
+        <div className="pb-10 pt-5 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+        <aside className="hidden lg:block">
+          <nav aria-label="On this page" className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+            <p className="meta mb-2">On this page</p>
+            <Toc items={toc} />
+          </nav>
+        </aside>
+
         <article className="min-w-0">
           <header>
             <h1 className="t1">{article.title}</h1>
@@ -119,7 +127,7 @@ export default async function ArticlePage({ params }: Props) {
           </header>
 
           {toc.length > 0 && (
-            <details className="card mt-5">
+            <details className="card mt-5 lg:hidden">
               <summary className="cursor-pointer font-semibold">Contents</summary>
               <div className="mt-3">
                 <Toc items={toc} />
@@ -184,7 +192,7 @@ export default async function ArticlePage({ params }: Props) {
             </nav>
           </footer>
         </article>
-
+        </div>
       </div>
 
       <Footer />
