@@ -43,7 +43,7 @@ export type Article = {
   date: string
   /** Where the story comes from, shown under the title. */
   source: string
-  /** Optional cover in /public (1200x630 or larger, 1.91:1). Falls back to a generated share image. */
+  /** Cover in /public/covers (rendered 2400x1260). Falls back to a plain generated share image. */
   cover?: string
   /** Real pixel size of the cover file. Defaults to 1200x630 when omitted. */
   coverWidth?: number
