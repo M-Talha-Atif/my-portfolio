@@ -35,6 +35,8 @@ export default function Search({ items }: { items: SearchItem[] }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Browser autofill sends a keydown with no key. Ignore it.
+      if (typeof e.key !== 'string') return
       const el = e.target as HTMLElement | null
       const typing = !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
       if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {

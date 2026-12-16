@@ -20,7 +20,7 @@ export const DEFAULT_OG_IMAGE: ShareImage = {
   url: '/covers/home.jpg',
   width: 2400,
   height: 1260,
-  alt: 'Talha Atif, Senior Full Stack Software Engineer',
+  alt: 'Talha Atif, Senior Full Stack Engineer',
 }
 
 /** Search results cut long descriptions, so end on a whole sentence or word. */

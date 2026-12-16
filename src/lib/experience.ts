@@ -9,7 +9,7 @@ export type Role = {
 
 export const roles: Role[] = [
   {
-    title: 'Founding Engineer (Contract)',
+    title: 'Founding Engineer',
     company: 'myStaffhub',
     place: 'South Africa, remote',
     period: 'Jun 2026 to Dec 2026',
@@ -43,7 +43,7 @@ export const roles: Role[] = [
     title: 'Full Stack Engineer',
     company: 'Digital Upgraders',
     place: 'Dubai, remote',
-    period: 'Sep 2025 to Jan 2026',
+    period: 'May 2025 to Dec 2025',
     points: [
       'Cut the main feed from about 3 seconds to about 700ms.',
       'Moved three apps from AWS to Fly.io without users noticing.',

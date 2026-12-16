@@ -29,7 +29,7 @@ export default function Footer() {
       <div className="grid gap-8 py-10 text-sm text-ink2 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="font-serif text-xl text-ink">Talha Atif</div>
-          <p className="mt-2 max-w-[34ch]">Senior full stack software engineer in Lahore, Pakistan. Web, mobile, backend, AI and infrastructure.</p>
+          <p className="mt-2 max-w-[34ch]">Senior full stack engineer in Lahore, Pakistan. Web, mobile, backend, AI and infrastructure.</p>
           <p className="mt-3">
             <a href={`mailto:${EMAIL}`} className="lnk">
               {EMAIL}

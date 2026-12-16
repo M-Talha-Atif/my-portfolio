@@ -77,7 +77,7 @@ export const bomesiOutreach: OutreachPage = {
       {
         trait: 'Making data usable',
         description:
-          'Precomputed an expensive leaderboard ahead of read time in Memingo, taking a 30 second response to 90ms, so the answer is there when people ask for it.',
+          'Replaced a query per user in the Memingo leaderboard with one aggregation that ranks everyone in a single pass, taking a 5.2 second response to 450ms.',
       },
       {
         trait: 'Communication',

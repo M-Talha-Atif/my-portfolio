@@ -68,13 +68,13 @@ export function PeopleSkills() {
   )
 }
 
-/** What a teammate wrote. The short form is for the home page. */
+/** What a teammate wrote. It appears only on the Intimec case study, in the quiet form. */
 export function Recommendation({ full = false }: { full?: boolean }) {
   return (
     <figure className="sec split">
       <div aria-hidden="true" />
       <div className="max-w-3xl">
-        <blockquote cite={recommendation.profile} className={full ? 'max-w-[62ch] space-y-3 text-[1.05rem] leading-relaxed' : 't2'}>
+        <blockquote cite={recommendation.profile} className="max-w-[62ch] space-y-3 text-[1.05rem] leading-relaxed">
           {full ? recommendation.full.map((p) => <p key={p}>{p}</p>) : <p>&ldquo;{recommendation.short}&rdquo;</p>}
         </blockquote>
         <figcaption className="mt-4 text-sm text-ink2">

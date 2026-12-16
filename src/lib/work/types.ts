@@ -44,6 +44,6 @@ export type CaseStudy = {
   /** YouTube video id of a demo, shown on the case study. */
   video?: string
   screens: Screen[]
-  map: MapLane[]
+  map?: MapLane[]
   showArchitectureTable?: boolean
 }

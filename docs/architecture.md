@@ -25,7 +25,7 @@ author. Light theme by default, dark behind a switch.
 
 | Route | File | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | First screen is `components/site/Hero.tsx`: identity, measured results, the Intimec system as a left-to-right pipeline (`PipelineMap`, same data as the case study map). Then current work, case studies, writing and contact |
+| `/` | `src/app/page.tsx` | Short introduction, then writing beside the newsletter box, the biggest results, decisions, work, projects, what I am doing now, and contact |
 | `/work`, `/work/[slug]` | `src/app/work/` | Case studies from `src/lib/work/` |
 | `/decisions`, `/decisions/[id]` | `src/app/decisions/` | Decision records from `src/lib/decisions/` |
 | `/writing`, `/writing/[slug]`, `/writing/topic/[topic]` | `src/app/writing/` | Articles from `src/lib/articles/`, topics in `src/lib/writing.ts` |
@@ -122,6 +122,7 @@ pre-push:   tripwire, ClamAV (all)                 |                       (trip
 | Variable | Used by | Notes |
 |---|---|---|
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | `/api/contact` | Set in Vercel. Never commit |
+| `KIT_API_KEY`, `KIT_FORM_ID` | `/api/subscribe` | Newsletter sign ups go to a Kit form. Set in Vercel, never commit. With neither set, the form only works as a preview in development |
 | PostHog keys | `instrumentation-client.ts`, `posthog-server.ts` | Public project key is expected in the client |
 
 Secrets belong in Vercel project settings, never in the repo. Gitleaks scans full history in CI.

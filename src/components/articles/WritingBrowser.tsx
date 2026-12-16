@@ -13,6 +13,8 @@ export type ArticleRow = {
   readingMinutes: number
   topic: string
   topicName: string
+  /** Name of the project this article grew out of, when there is one. */
+  source?: string
   searchText: string
 }
 
@@ -126,7 +128,10 @@ export default function WritingBrowser({ articles }: { articles: ArticleRow[] })
                 <span className="muted block">
                   <Highlight text={n.description} tokens={words} />
                 </span>
-                <span className="meta block">{n.topicName}</span>
+                <span className="meta block">
+                  {n.topicName}
+                  {n.source && `, from the ${n.source} project`}
+                </span>
               </span>
               <span className="meta md:text-right">
                 {formatDate(n.date)}, {n.readingMinutes} min

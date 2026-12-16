@@ -14,9 +14,9 @@ const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], vari
 const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' })
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' })
 
-const TITLE = 'Talha Atif, Senior Full Stack Software Engineer'
+const TITLE = 'Talha Atif, Senior Full Stack Engineer'
 const DESCRIPTION =
-  'Senior full stack software engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.'
+  'Senior full stack engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     'Talha Atif',
-    'Senior Full Stack Software Engineer',
+    'Senior Full Stack Engineer',
     'Full Stack Engineer',
     'Backend Engineer',
     'AI Integrations',
@@ -89,7 +89,7 @@ const siteJsonLd = {
       alternateName: ['Talha Atif', 'M. Talha Atif'],
       url: SITE_URL,
       image: `${SITE_URL}${PHOTO_PATH}`,
-      jobTitle: 'Senior Full Stack Software Engineer',
+      jobTitle: 'Senior Full Stack Engineer',
       description: DESCRIPTION,
       address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Management and Technology' },

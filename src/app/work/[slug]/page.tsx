@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import FeedLatencyDemo from '@/components/FeedLatencyDemo'
 import Screens from '@/components/site/Screens'
 import SystemMap from '@/components/site/SystemMap'
+import { Recommendation } from '@/components/site/People'
 import { DecisionCard, Evidence, ResultRow, Section } from '@/components/site/ui'
 import { articlesMetadata } from '@/lib/articles'
 import { decisionsFor } from '@/lib/decisions'
@@ -50,7 +51,7 @@ export default async function CaseStudyPage({ params }: Props) {
     ...(study.video ? [['video', 'Watch the demo']] : []),
     ['problem', 'The problem'],
     ['role', study.ownedTitle],
-    ['system', 'How it fits together'],
+    ...(study.map || layers ? [['system', 'How it fits together']] : []),
     ['hard', 'Hard parts'],
     ...(records.length ? [['decisions', 'Decisions']] : []),
     ['lessons', 'What I learned'],
@@ -162,23 +163,25 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section id="system" name="How it fits together">
-        <SystemMap lanes={study.map} />
-        {layers && (
-          <details className="mt-4">
-            <summary className="lnk cursor-pointer">Show every layer of the platform</summary>
-            <dl className="rows mt-3">
-              {layers.map((l) => (
-                <div key={l.layer} className="grid gap-1 py-3 md:grid-cols-[220px_220px_1fr] md:gap-4">
-                  <dt className="font-semibold">{l.layer}</dt>
-                  <dd className="font-mono text-[0.8rem]">{l.technology}</dd>
-                  <dd className="muted">{l.purpose}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        )}
-      </Section>
+      {(study.map || layers) && (
+        <Section id="system" name="How it fits together">
+          {study.map && <SystemMap lanes={study.map} />}
+          {layers && (
+            <details className="mt-4">
+              <summary className="lnk cursor-pointer">Show every layer of the platform</summary>
+              <dl className="rows mt-3">
+                {layers.map((l) => (
+                  <div key={l.layer} className="grid gap-1 py-3 md:grid-cols-[220px_220px_1fr] md:gap-4">
+                    <dt className="font-semibold">{l.layer}</dt>
+                    <dd className="font-mono text-[0.8rem]">{l.technology}</dd>
+                    <dd className="muted">{l.purpose}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
+        </Section>
+      )}
 
       <Section id="hard" name="Hard parts">
         <div className="space-y-8">
@@ -207,6 +210,8 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </Section>
       )}
+
+      {study.slug === 'intimec' && <Recommendation />}
 
       <Section id="lessons" name="What I learned">
         <div className="call max-w-3xl">

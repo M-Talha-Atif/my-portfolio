@@ -44,7 +44,7 @@ export const projectsMetadata = [
     short: 'Revolutionizing language learning through AR, AI, and gamification',
     hero: '/memingoProject/hero/heroMemingo.png',
     platforms: ['web', 'mobile'] as ('web' | 'mobile')[],
-    tech: ['React.js', 'Jetpack Compose', 'Flask', 'MongoDB', 'Redis', 'YOLO', 'Three.js'],
+    tech: ['React.js', 'Jetpack Compose', 'Flask', 'MongoDB', 'Redis', 'TensorFlow Lite', 'Three.js'],
     live: 'https://youtu.be/a1Akh-M-9LY',
   }
 ]

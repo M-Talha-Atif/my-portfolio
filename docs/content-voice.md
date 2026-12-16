@@ -19,7 +19,7 @@ An engineer explaining their own work to another engineer. Plain, specific and a
 
 - Name the part you did. Reading a service is not owning it. A team result is not a personal one.
 - Every number says what it measures, before and after, and how. Design targets are labelled as targets.
-- Side projects are called side projects. A tool you only studied goes under "Studying", not under "tools I use".
+- Side projects are called side projects. The skills list on the About page matches the résumé. Anything not on the résumé that is still being learned goes under "Studying" on the home page.
 - If a detail is not in the code, a pull request or the career notes, do not publish it. Ask.
 
 ## Words to avoid
