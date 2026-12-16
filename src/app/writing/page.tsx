@@ -3,13 +3,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import WritingBrowser from '@/components/articles/WritingBrowser'
-import { PageHead } from '@/components/site/ui'
+import Subscribe from '@/components/site/Subscribe'
+import { DecisionCard, MoreLink, PageHead } from '@/components/site/ui'
 import { articlesForBrowser, articlesMetadata, externalPosts } from '@/lib/articles'
 import { formatDate } from '@/lib/articles/format'
-import { topicFor, topicName, topics } from '@/lib/writing'
+import { decisions } from '@/lib/decisions'
+import { getCaseStudy } from '@/lib/work'
+import { articleSource, topicFor, topicName } from '@/lib/writing'
 import { pageMeta } from '@/lib/seo'
 
-const DESCRIPTION = 'Articles on backend and systems engineering in plain English, using problems I hit in real work.'
+const DESCRIPTION = 'Articles and decision records from systems I built and fixed, in plain English. When one grew out of a project, it links to that project.'
 
 export const metadata: Metadata = pageMeta({ title: 'Writing by Talha Atif', description: DESCRIPTION, path: '/writing' })
 
@@ -24,12 +27,13 @@ export default function WritingPage() {
     readingMinutes: a.readingMinutes,
     topic: topicFor(a.category)?.slug ?? 'other',
     topicName: topicName(a.category),
+    source: getCaseStudy(articleSource[a.slug] ?? '')?.name,
     searchText: a.searchText,
   }))
 
   return (
     <main id="main" className="wrap">
-      <PageHead label={<>{rows.length} articles<br />{topics.length} topics</>} title="Writing">
+      <PageHead label={<>{rows.length} articles<br />{decisions.length} decision records</>} title="Writing">
         <p className="dek mt-4 max-w-3xl">{DESCRIPTION}</p>
         <p className="mt-3 text-sm">
           <a href="/writing/feed.xml" className="lnk">
@@ -37,6 +41,8 @@ export default function WritingPage() {
           </a>
         </p>
       </PageHead>
+
+      <Subscribe where="writing" />
 
       <section aria-label="Latest article" className="split border-t border-rule py-10">
         <div className="meta">Latest</div>
@@ -60,6 +66,21 @@ export default function WritingPage() {
             />
           </span>
         </Link>
+      </section>
+
+      <section aria-label="Decision records" className="split border-t border-rule py-10">
+        <div>
+          <div className="meta">Decision records</div>
+          <p className="muted mt-2">The choices behind the work, with what each one cost.</p>
+        </div>
+        <div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {['DR-002', 'DR-003', 'DR-010'].flatMap((id) => decisions.find((d) => d.id === id) ?? []).map((d) => (
+              <DecisionCard key={d.id} decision={d} />
+            ))}
+          </div>
+          <MoreLink href="/decisions">{`All ${decisions.length} decision records`}</MoreLink>
+        </div>
       </section>
 
       <section aria-label="All articles" className="split border-t border-rule py-10">

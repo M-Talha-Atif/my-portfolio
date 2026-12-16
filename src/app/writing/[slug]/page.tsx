@@ -7,6 +7,7 @@ import ReadingProgress from '@/components/articles/ReadingProgress'
 import Toc from '@/components/articles/Toc'
 import Footer from '@/components/Footer'
 import SummarizeWithAI from '@/components/articles/SummarizeWithAI'
+import Subscribe from '@/components/site/Subscribe'
 import { adjacentArticles, articles, getArticle, getArticleMeta, relatedArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/articles/format'
 import { articleSource, topicFor, topicName } from '@/lib/writing'
@@ -140,16 +141,17 @@ export default async function ArticlePage({ params }: Props) {
           </div>
           <ReadingProgress targetId="article-body" />
 
-          <footer className="mt-12 border-t border-ink pt-6">
+          <footer className="mt-12 border-t border-ink pt-2">
+            <Subscribe where="article" plain />
             {source && (
-              <p className="meta mb-5">
+              <p className="meta mb-5 mt-6">
                 This article comes from{' '}
                 <Link href={`/work/${source.slug}`} className="lnk">
                   {source.name} case study
                 </Link>
               </p>
             )}
-            <p className="t3">Working on something similar?</p>
+            <p className="t3 mt-8">Working on something similar?</p>
             <p className="muted mt-1">If this problem looks familiar, I would be glad to talk it through.</p>
             <Link href="/contact?intent=talk" className="btn btn-p btn-s mt-4">
               Write to me

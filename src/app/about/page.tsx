@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
-import { PeopleSkills, Recommendation, WorkedWith } from '@/components/site/People'
+import { PeopleSkills, WorkedWith } from '@/components/site/People'
 import { Evidence, MoreLink, Section } from '@/components/site/ui'
 import { capabilities } from '@/lib/capabilities'
 import { EVIDENCE_MEANING } from '@/lib/evidence'
@@ -105,8 +105,6 @@ export default function AboutPage() {
           <p className="muted mt-3">Outside work I like reading about systems, backend design and databases.</p>
         </aside>
       </div>
-
-      <Recommendation full />
 
       <Section name="What I use">
         <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
