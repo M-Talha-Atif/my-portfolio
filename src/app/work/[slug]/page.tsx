@@ -72,7 +72,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </nav>
 
       <div id="overview" className="split scroll-mt-20 py-8 xl:grid-cols-[170px_minmax(0,1fr)_320px] xl:gap-10">
-        <nav aria-label="On this page" className="toc hidden lg:block">
+        <nav aria-label="On this page" className="toc hidden lg:row-span-3 lg:block xl:row-span-2">
           <div className="meta mb-2">On this page</div>
           <div className="lg:sticky lg:top-24">
             {contents.map(([id, label]) => (
@@ -104,13 +104,18 @@ export default async function CaseStudyPage({ params }: Props) {
               </div>
             ))}
           </dl>
-          <p className="meta mt-6">Results</p>
-          <div className="rows">
+        </aside>
+
+        <section aria-label="Results" className="lg:col-start-2 xl:col-span-2">
+          <p className="meta">Results</p>
+          <div className="mt-2 grid gap-x-10 border-t border-ink sm:grid-cols-2 xl:grid-cols-3">
             {study.results.map((r) => (
-              <ResultRow key={r.label} result={r} />
+              <div key={r.label} className="border-b border-rule">
+                <ResultRow result={r} />
+              </div>
             ))}
           </div>
-        </aside>
+        </section>
       </div>
 
       {study.video && (

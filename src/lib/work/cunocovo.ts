@@ -15,7 +15,7 @@ export const cunocovo: CaseStudy = {
     'Cunocovo is a live social app where creative people share work. My job was to make it faster, fix bugs and move it to a simpler host, without users noticing.',
   problem:
     'The feed took about 3 seconds to load. Some people got the same notification twice or were logged out without a reason. Scrolling felt wrong on phones, and running three apps on AWS cost more time and money than it should.',
-  ownedTitle: 'What I did',
+  ownedTitle: 'What I built',
   owned: [
     'Made the main feed load in about 700ms instead of 3 seconds',
     'Fixed duplicate notifications with proper database transactions',

@@ -2,88 +2,32 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
+import Hero from '@/components/site/Hero'
 import Now from '@/components/site/Now'
-import { Impact, Recommendation, WorkedWith } from '@/components/site/People'
+import { Impact, WorkedWith } from '@/components/site/People'
 import { Evidence, MoreLink, Section } from '@/components/site/ui'
 import { articlesMetadata } from '@/lib/articles'
 import { aiTools, aiWork } from '@/lib/capabilities'
 import { formatDate } from '@/lib/articles/format'
-import type { Result } from '@/lib/evidence'
 import { topicName } from '@/lib/writing'
 import { NOW_UPDATED } from '@/lib/now'
 import { pageMeta } from '@/lib/seo'
-import { PHOTO_PATH, RESUME_PATH } from '@/lib/site'
 import { caseStudies } from '@/lib/work'
 
 export const metadata: Metadata = pageMeta({
   title: 'Talha Atif, Senior Full Stack Engineer',
   description:
-    'Senior full stack engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.',
+    'Senior full stack software engineer in Lahore. Recent work includes access and approval software at Intimec and an HR platform for a South African municipality.',
   path: '',
 })
 
-// Strongest results first. These three are shown large under the headline.
-const HEADLINE: (Result & { lead: string; detail: string; href: string })[] = [
-  { lead: 'About', value: '50%', label: 'faster calls between services', detail: 'Moved from REST to gRPC at Intimec', level: 'measured', href: '/decisions/dr-002' },
-  { lead: 'Over', value: '5M', label: 'documents moved with no downtime', detail: 'New search index at Intimec', level: 'measured', href: '/decisions/dr-003' },
-  { lead: '3s down to', value: '700ms', label: 'main feed load time', detail: 'Live social app at Cunocovo', level: 'measured', href: '/work/cunocovo' },
-]
-
 export default function Home() {
   const [featured, ...others] = caseStudies
-  
+
   return (
     <main id="main" className="wrap">
-      {/* First screen: who, what, proof, where next */}
-      <div className="split py-10 lg:py-16">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 lg:block lg:space-y-3">
-          <Image src={PHOTO_PATH} alt="Talha Atif" width={96} height={96} className="h-14 w-14 rounded-full object-cover lg:h-24 lg:w-24" priority />
-          <p className="meta">Senior full stack engineer</p>
-          <p className="meta">Lahore, Pakistan</p>
-        </div>
-
-        <div className="max-w-4xl">
-          <h1 className="disp">I’m Talha, a senior full stack engineer. I took one live app’s feed from three seconds to 700 milliseconds and built the access portal at Intimec.</h1>
-          <ul aria-label="Biggest results" className="mt-8 grid border-y-2 border-ink sm:grid-cols-3 sm:divide-x sm:divide-rule2">
-            {HEADLINE.map((p) => (
-              <li key={p.value} className="border-b border-rule2 last:border-b-0 sm:border-b-0">
-                <Link href={p.href} className="flex h-full flex-col py-4 hover:bg-sheet sm:px-4">
-                  <span className="meta">{p.lead}</span>
-                  <span className="stat">{p.value}</span>
-                  <span className="mt-1 font-semibold leading-snug">{p.label}</span>
-                  <span className="mt-1 text-sm leading-snug text-ink2">{p.detail}</span>
-                  <span className="mt-auto pt-3">
-                    <Evidence level={p.level} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-sm">
-            <Link href="/about#numbers" className="lnk">
-              How I measured these
-            </Link>
-          </p>
-          <p className="dek mt-6 max-w-2xl">
-            I started with Android apps for clients and built Moodly on my own. My recent work is mostly Spring Boot and NestJS
-            services with the Next.js screens on top. I have worked remotely with teams and clients on five continents.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/work" className="btn btn-p">
-              See my work
-            </Link>
-            <Link href="/decisions" className="btn">
-              Read my decisions
-            </Link>
-            <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer" className="btn">
-              Résumé (PDF)
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <Recommendation />
+      {/* First screen: who, proof, how I build, where next */}
+      <Hero />
 
       <Section id="now" name="What I am doing now" note={`Updated ${NOW_UPDATED}.`}>
         <Now />

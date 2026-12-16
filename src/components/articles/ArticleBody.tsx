@@ -1,8 +1,11 @@
+import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import type { Block, CalloutTone } from '@/lib/articles/types'
 import Inline from './Inline'
 import FlowDiagram from './FlowDiagram'
 import CopyButton from './CopyButton'
+import EventDiagram from './EventDiagrams'
+import OrderFlowSimulation from './OrderFlowSimulation'
 
 export function slugify(text: string): string {
   return text
@@ -18,7 +21,10 @@ const calloutStyle: Record<CalloutTone, string> = {
   note: 'call',
 }
 
-const prose = 'max-w-[60ch] font-serif text-[1.18rem] leading-[1.7] text-ink'
+const prose = 'font-serif text-[1.125rem] leading-[1.7] text-ink'
+
+// Diagrams and the simulation may run a little past the text on the right. Not on the left: the contents list sits there.
+const WIDE = 'lg:-mr-14'
 
 function renderBlock(block: Block, i: number) {
   switch (block.type) {
@@ -71,7 +77,7 @@ function renderBlock(block: Block, i: number) {
           <div className="meta mb-1" style={{ color: 'var(--ink)' }}>
             {block.title}
           </div>
-          <p className="max-w-[62ch] leading-7">
+          <p className="leading-7">
             <Inline text={block.text} />
           </p>
         </aside>
@@ -82,13 +88,50 @@ function renderBlock(block: Block, i: number) {
           <div className="meta mb-1" style={{ color: 'var(--signal)' }}>
             <span aria-hidden="true">🚨 </span>Jaggy jaggy alert: {block.term}
           </div>
-          <p className="max-w-[62ch] leading-7">
+          <p className="leading-7">
             <Inline text={block.text} />
           </p>
         </aside>
       )
     case 'diagram':
-      return <FlowDiagram key={i} title={block.title} caption={block.caption} rows={block.rows} />
+      return (
+        <div key={i} className={WIDE}>
+          <FlowDiagram title={block.title} caption={block.caption} rows={block.rows} />
+        </div>
+      )
+    case 'figure':
+      return (
+        <div key={i} className={WIDE}>
+          <EventDiagram name={block.name} title={block.title} caption={block.caption} />
+        </div>
+      )
+    case 'image':
+      return (
+        <div key={i} className={WIDE}>
+          <figure className="my-6">
+            <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(min-width: 1024px) 792px, 100vw" className="h-auto w-full border border-rule2" />
+            {(block.caption || block.full) && (
+              <figcaption className="mt-2 text-[0.85rem] leading-snug text-ink2">
+                {block.caption}
+                {block.full && (
+                  <>
+                    {block.caption ? ' ' : ''}
+                    <a href={block.full} target="_blank" rel="noopener noreferrer" className="lnk">
+                      Open the larger version
+                    </a>
+                  </>
+                )}
+              </figcaption>
+            )}
+          </figure>
+        </div>
+      )
+    case 'simulation':
+      return (
+        <div key={i} className={WIDE}>
+          <OrderFlowSimulation />
+        </div>
+      )
     case 'table':
       return (
         <div key={i} className="my-6 overflow-x-auto">

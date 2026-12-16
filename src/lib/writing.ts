@@ -16,6 +16,7 @@ export const topics: Topic[] = [
   { slug: 'debugging', name: 'Fixing slow systems', about: 'Finding the real cause when something is slow or broken.', category: 'Performance', themes: ['Performance'], work: ['cunocovo', 'intimec'] },
   { slug: 'databases', name: 'Databases', about: 'How databases and caches behave under real use.', category: 'Databases', themes: ['Data'], work: ['intimec', 'memingo'] },
   { slug: 'networking', name: 'Networking', about: 'What happens between your computer and a server.', category: 'Networking', themes: ['Communication'], work: [] },
+  { slug: 'events', name: 'Event-driven systems', about: 'How services talk through events, and what goes wrong when they do.', category: 'Event-driven systems', themes: ['Communication', 'Reliability'], work: ['intimec'] },
   { slug: 'product', name: 'Product design', about: 'Small choices that make an app feel right.', category: 'Design', themes: [], work: ['moodly'] },
 ]
 

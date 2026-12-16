@@ -11,6 +11,7 @@ export const localhostTalkingToYourself: Article = {
   source: 'Originally published on Medium.',
   ogLines: ['Localhost', 'Talking to yourself'],
   ogDescription: 'What really happens when you type localhost, and how it differs from visiting google.com.',
+  cover: '/covers/localhost-talking-to-yourself.png',
   blocks: [
     {
       type: 'p',

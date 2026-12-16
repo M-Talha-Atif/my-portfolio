@@ -11,6 +11,7 @@ export const redisSingleThreaded: Article = {
   source: 'Originally published on Medium.',
   ogLines: ['Redis is single-threaded', 'So why is it so fast?'],
   ogDescription: 'How one main thread serves thousands of clients: I/O multiplexing, the event loop, and I/O threading from Redis 6.',
+  cover: '/covers/redis-single-threaded.png',
   featured: true,
   blocks: [
     {

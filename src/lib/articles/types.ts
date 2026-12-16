@@ -13,6 +13,8 @@ export type DiagramRow = {
   nodes: DiagramNode[]
 }
 
+export type FigureName = 'sync-chain' | 'broker-fanout' | 'channels' | 'order-flow'
+
 export type CalloutTone = 'decision' | 'tradeoff' | 'failure' | 'note'
 
 export type Block =
@@ -25,6 +27,10 @@ export type Block =
   | { type: 'callout'; tone: CalloutTone; title: string; text: string }
   | { type: 'jargon'; term: string; text: string }
   | { type: 'diagram'; title: string; caption?: string; rows: DiagramRow[] }
+  | { type: 'figure'; name: FigureName; title: string; caption?: string }
+  /** A picture from /public. `alt` says what it shows. `full` is an optional larger version that opens in a new tab. */
+  | { type: 'image'; src: string; alt: string; width: number; height: number; caption?: string; full?: string }
+  | { type: 'simulation' }
   | { type: 'table'; head: string[]; rows: string[][] }
   | { type: 'metrics'; items: { label: string; before: string; after: string; note?: string }[] }
 
@@ -39,7 +45,7 @@ export type Article = {
   date: string
   /** Where the story comes from, shown under the title. */
   source: string
-  /** Optional cover in /public (1200x630 or larger, 1.91:1). Falls back to a generated share image. */
+  /** Cover in /public/covers (rendered 2400x1260). Falls back to a plain generated share image. */
   cover?: string
   /** Real pixel size of the cover file. Defaults to 1200x630 when omitted. */
   coverWidth?: number
