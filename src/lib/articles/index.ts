@@ -5,6 +5,7 @@ import { redisSingleThreaded } from './redis-single-threaded'
 import { silentDesignDecisionsMobileUx } from './silent-design-decisions-mobile-ux'
 import { localhostTalkingToYourself } from './localhost-talking-to-yourself'
 import { eventDrivenArchitecture } from './event-driven-architecture'
+import { duplicateEvents } from './duplicate-events'
 
 export type { Article, ArticleMeta, Block, ExternalPost } from './types'
 
@@ -47,6 +48,7 @@ export function readingMinutes(article: Article): number {
 
 // Newest first. Add new articles to this list.
 export const articles: Article[] = [
+  duplicateEvents,
   eventDrivenArchitecture,
   oauthIsNotLogin,
   why100PercentCpu,
