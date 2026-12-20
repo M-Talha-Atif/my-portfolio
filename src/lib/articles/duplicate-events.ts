@@ -19,7 +19,7 @@ export const duplicateEvents: Article = {
     },
     {
       type: 'p',
-      text: `This article explains why duplicates happen, why you cannot simply switch them off, and how to build a service that stays correct when they arrive. We keep the same online store, and we stay on one service, Payment, because it is the one where a repeat costs real money.`,
+      text: `This article explains why duplicates happen, why you cannot simply switch them off, and then walks through seven ways to handle them. Each way comes with a small scenario from the same online store, some code, and a note on when it is the right choice. There is no single fix. The right one depends on what the handler does.`,
     },
 
     { type: 'h2', text: '1. The engineering problem with a customer charged twice' },
@@ -83,17 +83,82 @@ export const duplicateEvents: Article = {
     },
     {
       type: 'p',
-      text: `Some actions already are. Setting an order to CONFIRMED is one, and so is releasing the stock held for an order, since the second time there is nothing left to release. Some are not. Charging a card, adding 100 loyalty points, sending an email and adding 1 to a counter all change something every time.`,
+      text: `Some actions already are. Setting an order to CONFIRMED is one. Some are not. Charging a card, adding 100 loyalty points, sending an email and subtracting 2 from a stock count all change something every time.`,
     },
     {
       type: 'p',
-      text: `For the second group there are two tools. One is to remember which events you have handled. The other is to give the outside world a key so that it recognizes a repeat. Most real handlers need both.`,
+      text: `Everything below is a way to turn the second kind into the first kind. The ways fall into three groups. Some change the action itself. Some use your own database to catch the repeat. Some deal with the outside world, where your database cannot help.`,
+    },
+    {
+      type: 'image',
+      src: '/articles/duplicate-events/figure-4-where-each-way-sits.png',
+      alt: 'Isometric drawing with a producer on the left, an event broker in the middle, a Payment service beside it, a database cylinder below Payment and an outside service stack on the right. Numbered labels mark where each fix lives. One marks the producer, two the Payment handler, three the database that belongs to the consumer for ways one to five, and four the outside service for ways six and seven.',
+      width: 2400,
+      height: 1600,
+      caption: 'Seven ways, shown where they sit. Most live in the consumer and its own database.',
+      full: '/articles/duplicate-events/figure-4-where-each-way-sits-large.png',
     },
 
-    { type: 'h2', text: '5. Remember what you already handled' },
+    { type: 'h2', text: '5. Five ways to stay safe inside your own database' },
+
+    { type: 'h3', text: 'Way 1. Change the action so a repeat does nothing' },
     {
       type: 'p',
-      text: `Every event has an \`eventId\`, as we saw in the first article. Keep a table of the ids you have handled, and check it before doing any work.`,
+      text: `**Scenario.** Inventory hears \`OrderPlaced\` and reserves 2 units of \`SKU-77\`. The first version subtracts from the stock count.`,
+    },
+    {
+      type: 'code',
+      lang: 'sql',
+      title: 'Not safe. Two events remove 4 units',
+      code: `UPDATE stock SET quantity = quantity - 2 WHERE sku = 'SKU-77';`,
+    },
+    {
+      type: 'p',
+      text: `Hear the event twice and 4 units are gone. Change the data instead. Record what each order holds, and work out the available stock from those records.`,
+    },
+    {
+      type: 'code',
+      lang: 'sql',
+      title: 'Safe. The second insert finds the row and does nothing',
+      code: `INSERT INTO reservations (order_id, sku, quantity)
+VALUES ('ord_10482', 'SKU-77', 2)
+ON CONFLICT (order_id, sku) DO NOTHING;`,
+    },
+    {
+      type: 'p',
+      text: `Available stock is the stock on hand minus the sum of the reservations, so it is right however many times the event arrives. **Use it when** you can describe the result as "this order holds 2 units" and not as "subtract 2". Set a value. Do not add to one.`,
+    },
+
+    { type: 'h3', text: 'Way 2. Let the database refuse the repeat' },
+    {
+      type: 'p',
+      text: `**Scenario.** Loyalty hears \`OrderPaid\` and adds 100 points. A repeat would add another 100. Keep a ledger with one row for each reason a customer earned points, and make the pair unique.`,
+    },
+    {
+      type: 'code',
+      lang: 'sql',
+      title: 'One row for each order and reason',
+      code: `CREATE TABLE loyalty_ledger (
+  customer_id TEXT,
+  order_id    TEXT,
+  reason      TEXT,
+  points      INT,
+  UNIQUE (order_id, reason)
+);
+
+INSERT INTO loyalty_ledger (customer_id, order_id, reason, points)
+VALUES ('cus_881', 'ord_10482', 'purchase', 100)
+ON CONFLICT (order_id, reason) DO NOTHING;`,
+    },
+    {
+      type: 'p',
+      text: `The balance is the sum of the ledger. The database enforces the rule, so even a bug in the handler cannot award the same order twice. **Use it when** each business fact, such as "points for order X", should exist exactly once. The key comes from the business and not from the event.`,
+    },
+
+    { type: 'h3', text: 'Way 3. Remember which events you have handled' },
+    {
+      type: 'p',
+      text: `**Scenario.** Payment records a payment for an order. There is no natural key to lean on, so keep a table of the event ids you have handled and check it before doing any work. Every event has an \`eventId\`, as we saw in the first article.`,
     },
     {
       type: 'code',
@@ -110,21 +175,76 @@ COMMIT;`,
     },
     {
       type: 'p',
-      text: `The check and the work must sit in one database transaction. If they were two steps, a crash between them would leave either an id with no work done, which loses the work, or work with no id, which repeats it next time. In one transaction, both happen or neither does.`,
+      text: `The check and the work must sit in one database transaction. If they were two steps, a crash between them would leave either an id with no work done, which loses the work, or work with no id, which repeats it next time. In one transaction, both happen or neither does. **Use it when** the handler has no natural key, or when you want one rule that covers every handler in the service.`,
     },
 
-    { type: 'h2', text: '6. Give the outside world a key' },
+    { type: 'h3', text: 'Way 4. Check the state before you act' },
     {
       type: 'p',
-      text: `The table only protects your own database. The card charge happens at the payment provider, outside the transaction. Suppose Payment charges the card and crashes before the commit. The table has no record, so when the event returns, Payment charges again.`,
+      text: `**Scenario.** Shipping hears \`OrderPaid\` and moves the order to READY_TO_SHIP. The same event arrives twice. A late one even arrives after the customer cancelled. Let the update say what it expects.`,
+    },
+    {
+      type: 'code',
+      lang: 'sql',
+      title: 'Only move forward from the step you expect',
+      code: `UPDATE orders
+SET status = 'READY_TO_SHIP'
+WHERE id = 'ord_10482' AND status = 'PAID';`,
     },
     {
       type: 'p',
-      text: `The fix is an **idempotency key**, an id you send with the request so the provider can tell it is a repeat. Many payment providers accept one. Stripe, for example, takes an \`Idempotency-Key\` header. If the same key arrives twice, the provider returns the result of the first call and does not charge again.`,
+      text: `If the update changes one row, this was the first time, so go on and print the label. If it changes none, the order is already past that step, or was cancelled, so skip. A repeat does nothing, and a cancelled order never gets a label. Log the skipped case, because "changed nothing" can also mean something is wrong.`,
     },
     {
       type: 'p',
-      text: `The key has to stay the same on every retry. Build it from something in the event, such as the order id, and not from a new random value each time. A random key per attempt tells the provider every attempt is new, which is the opposite of what you want.`,
+      text: `**Use it when** the event moves a thing through known steps. The order's own status is the memory.`,
+    },
+
+    { type: 'h3', text: 'Way 5. Put a version on the data' },
+    {
+      type: 'p',
+      text: `**Scenario.** A customer changes their delivery address twice in a minute. The events arrive as version 2, then version 1, then version 2 again. Give each change a version number and apply it only if it is newer than what you hold.`,
+    },
+    {
+      type: 'code',
+      lang: 'sql',
+      title: 'Apply only a newer version',
+      code: `UPDATE addresses
+SET street = 'Mall Road 12', version = 2
+WHERE customer_id = 'cus_881' AND version < 2;`,
+    },
+    {
+      type: 'p',
+      text: `Version 2 applies once. The late version 1 changes nothing. The second copy of version 2 changes nothing. One rule handles repeats and old events together. **Use it when** the newest value must win, such as a profile, a price or an address. The producer has to number its changes, and the number has to go up.`,
+    },
+
+    { type: 'h2', text: '6. Two ways to stay safe when the outside world is involved' },
+    {
+      type: 'p',
+      text: `Everything so far lives inside your database. A card charge or an email happens somewhere else, outside your transaction, so your table cannot protect it. Suppose Payment charges the card and crashes before the commit. The table has no record, so when the event returns, Payment charges again.`,
+    },
+
+    { type: 'h3', text: 'Way 6. Give the outside service a key' },
+    {
+      type: 'p',
+      text: `An **idempotency key** is an id you send with the request so the other service can tell a repeat from a new request. Many payment providers accept one. Stripe, for example, takes an \`Idempotency-Key\` header. If the same key arrives twice, the provider returns the saved result of the first call and does not charge again.`,
+    },
+    {
+      type: 'code',
+      lang: 'js',
+      title: 'The same key on every try',
+      code: `await stripe.paymentIntents.create(
+  { amount: 14850, currency: 'usd', customer: 'cus_881' },
+  { idempotencyKey: 'pay-ord_10482' }
+);`,
+    },
+    {
+      type: 'p',
+      text: `The key has to stay the same on every retry. Build it from something in the event, such as the order id, or make one once and save it with the order. A new random key on each attempt tells the provider every attempt is new, which is the opposite of what you want.`,
+    },
+    {
+      type: 'p',
+      text: `Two limits worth knowing. Stripe keeps a key for at least 24 hours, so it protects against quick retries and not against a repeat a week later. And it returns an error if you reuse a key with a different request, so the key must always go with the same amount and customer.`,
     },
     {
       type: 'image',
@@ -135,19 +255,87 @@ COMMIT;`,
       caption: 'The table catches repeats of the event. The key catches repeats of the charge. Payment needs both.',
       full: '/articles/duplicate-events/figure-3-remembers-large.png',
     },
+    {
+      type: 'p',
+      text: `**Use it when** the other service supports a key, and the action costs money or cannot be undone.`,
+    },
 
-    { type: 'h2', text: '7. Where this still falls short' },
+    { type: 'h3', text: 'Way 7. Claim first, or send first, and choose by cost' },
+    {
+      type: 'p',
+      text: `**Scenario.** Notifications hears \`OrderShipped\` and sends an email. Most email services have no key, so you pick which mistake you can live with.`,
+    },
+    {
+      type: 'p',
+      text: `*Claim first.* Write a row that says the email is yours to send, and send only if the row was new.`,
+    },
+    {
+      type: 'code',
+      lang: 'sql',
+      title: 'Claim the email, then send it',
+      code: `INSERT INTO email_log (order_id, kind)
+VALUES ('ord_10482', 'shipped')
+ON CONFLICT (order_id, kind) DO NOTHING
+RETURNING order_id;`,
+    },
+    {
+      type: 'p',
+      text: `If a row comes back, send the email. If nothing comes back, someone already did. The risk is a crash after the claim and before the send, so the customer never gets the email.`,
+    },
+    {
+      type: 'p',
+      text: `*Send first.* Send the email, then record it. The risk flips. A crash between the send and the record means the email goes out twice.`,
+    },
+    {
+      type: 'p',
+      text: `A second "your order shipped" email is a small annoyance, so send first is fine there. A missing receipt can cost a support ticket, so claim first, and add a retry job for rows that were claimed but never sent. Pick by what hurts less. **Use it when** the outside action has no key and nothing in your control can make it safe.`,
+    },
+
+    { type: 'h2', text: '7. Stop the duplicates at the source' },
+    {
+      type: 'p',
+      text: `Handling a duplicate is the last line of defence. It is cheaper if fewer arrive.`,
+    },
     {
       type: 'ul',
       items: [
-        `**Not every action can take a key.** An email cannot be un-sent. If you send and then record, a crash can send it twice. If you record and then send, a crash can send it never. Choose by cost. A second "your order shipped" email is a small annoyance, and a second charge is not.`,
-        `**The table grows.** Keep ids for as long as a duplicate can still arrive, which is at least as long as the broker keeps events, and delete older rows.`,
-        `**The producer must reuse the same \`eventId\` when it retries.** If it builds a new event with a new id on every retry, two copies look like two different events.`,
-        `**Duplicates are only one gap.** Events can also arrive out of order, and a producer can crash between saving and publishing. Later articles take those on.`,
+        `**The producer reuses the same id.** Order publishes \`OrderPlaced\`, never hears back, and publishes again. If the second attempt builds a new event with a new id, two copies look like two different events, and none of the ways above can tell. Create the id once, save it with the order, and send the same id on every retry.`,
+        `**Some brokers drop producer repeats for you.** Amazon SQS FIFO queues, for example, do not add a message again if you retry the send with the same deduplication id within five minutes. Kafka's idempotent producer, on by default since version 3.0, stops a retry from writing the same message twice. Both help only with the producer cause. A restarted producer, or a consumer that crashes, still needs the ways above.`,
+        `**Replays need their own plan.** Say you replay last month's events to rebuild a report, and Notifications is listening. It sends last month's emails again. Run a replay through consumers that only update read data, or give the replay its own queue.`,
       ],
     },
 
-    { type: 'h2', text: '8. The same order, with the fix' },
+    { type: 'h2', text: '8. Which way to use' },
+    {
+      type: 'table',
+      head: ['The handler does', 'Use', 'Example'],
+      rows: [
+        ['Something you can write as "set"', 'Way 1, change the action', 'Order status, reservations'],
+        ['Records one thing for each business fact', 'Way 2, unique constraint', 'Loyalty points for an order'],
+        ['Has no natural key, inside your database', 'Way 3, processed ids', 'Recording a payment'],
+        ['Moves a thing through steps', 'Way 4, state check', 'PAID to READY_TO_SHIP'],
+        ['Must keep the newest value', 'Way 5, version', 'Delivery address'],
+        ['Calls a service that charges money', 'Way 6, idempotency key', 'Card charge'],
+        ['Calls a service with no key', 'Way 7, claim or send first', 'Shipped email'],
+        ['Costs almost nothing when repeated', 'Accept it', 'A page view counter'],
+      ],
+    },
+    {
+      type: 'p',
+      text: `The last row is real. Protect the handlers where a repeat costs money, trust or a stuck order. Real handlers often use more than one. Payment uses Way 3 for its own database and Way 6 for the provider. Shipping uses Way 4 and Way 7.`,
+    },
+
+    { type: 'h2', text: '9. Where this still falls short' },
+    {
+      type: 'ul',
+      items: [
+        `**The table grows.** Keep ids for as long as a duplicate can still arrive, which is at least as long as the broker keeps events, and delete older rows.`,
+        `**Skipping must still confirm.** When the handler finds a repeat and does nothing, it still has to confirm the event. Otherwise the broker keeps sending it.`,
+        `**Duplicates are only one gap.** Events can also arrive out of order, and a producer can crash between saving and publishing. Version numbers help a little with order. Later articles take both on properly.`,
+      ],
+    },
+
+    { type: 'h2', text: '10. The same order, with the fix' },
     {
       type: 'p',
       text: `Replay the crash from section 1. Payment hears \`InventoryReserved\` and charges the card with the key \`pay-ord_10482\`. It crashes before it commits. The broker delivers the event again.`,
@@ -166,7 +354,7 @@ COMMIT;`,
     },
     {
       type: 'p',
-      text: `Before you ship a consumer, ask four questions. Which field identifies an event? What happens if the handler runs twice? Does every outside call carry a key? How long do we keep the ids?`,
+      text: `Before you ship a consumer, ask five questions. Which field identifies an event? What happens if the handler runs twice? Does every outside call carry a key? What does the handler do with an event that is older than the data it holds? How long do we keep the ids?`,
     },
 
     { type: 'h2', text: 'Further reading' },
@@ -176,6 +364,7 @@ COMMIT;`,
         `Gregor Hohpe and Bobby Woolf, [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html), the standard description of this pattern.`,
         `Stripe, [Idempotent requests](https://docs.stripe.com/api/idempotent_requests), how one provider handles the key.`,
         `Apache Kafka documentation, [Message delivery semantics](https://kafka.apache.org/documentation/#semantics), for what at least once and exactly once mean in Kafka.`,
+        `Amazon SQS, [Exactly-once processing in FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html), for the five minute deduplication window.`,
       ],
     },
   ],
